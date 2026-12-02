@@ -103,7 +103,7 @@ section.s{padding-block:120px 0}
 :root:not([data-theme="dark"]) .pill:hover{filter:brightness(.97)}
 :root:not([data-theme="dark"]) .hero h1{text-shadow:0 0 18px rgb(255 250 238 / .9),0 0 4px rgb(255 250 238 / .8)}}
 .round{width:42px;height:42px;padding:0;display:grid;place-items:center}
-.hero-copy{position:relative;z-index:6;text-align:center;padding:56px 20px 0;color:var(--hero-ink)}
+.hero-copy{position:relative;z-index:6;text-align:center;padding:40px 20px 0;color:var(--hero-ink)}
 .hero h1{font-size:clamp(38px,5vw,56px);line-height:1.04;font-weight:400;text-shadow:0 2px 24px rgb(0 0 0 / .25)}
 .ring{position:relative;display:inline-block;white-space:nowrap}
 .ring svg{position:absolute;left:-16px;top:-10px;width:calc(100% + 30px);height:calc(100% + 18px);overflow:visible}
@@ -111,7 +111,7 @@ section.s{padding-block:120px 0}
 @keyframes draw{to{stroke-dashoffset:0}}
 .cta{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:30px}
 .hero .quiet{color:var(--hero-soft)}
-.cta.stack{flex-direction:column;gap:16px}
+.cta.stack{flex-direction:column;gap:14px;margin-top:24px}
 .dl{position:relative;display:inline-block}
 .btn.big{font-size:17px;padding:19px 30px 20px;gap:12px}
 .btn.big svg{width:18px;height:18px}
@@ -120,7 +120,10 @@ section.s{padding-block:120px 0}
 .sublinks .quiet{font-size:15px;padding:6px 2px;color:var(--hero-ink)}
 
 /* laptop, overlapping the hero's lower edge the way a product shot sits on a scene */
-.mac{position:relative;z-index:6;width:min(800px,90%);margin:54px auto 0}
+.mac{position:relative;z-index:6;width:min(800px,90%,max(620px,calc((100svh - 460px) * 1.66)));margin:34px auto 0}
+.hero{padding-bottom:30px}
+.base{position:relative;height:15px;margin:0 -6.5%;background:linear-gradient(#d9d9de,#a3a3ab 60%,#74747c);border-radius:3px 3px 18px 18px / 3px 3px 11px 11px;box-shadow:0 22px 34px -14px rgb(0 0 0 / .7)}
+.base i{position:absolute;left:50%;top:0;translate:-50% 0;width:15%;height:6px;background:linear-gradient(#85858d,#b9b9c0);border-radius:0 0 9px 9px}
 .lid{background:#0b0a0f;border-radius:18px 18px 0 0;padding:12px 12px 0;box-shadow:0 50px 90px -30px rgb(0 0 0 / .85),inset 0 0 0 1px rgb(255 255 255 / .09)}
 .screen{position:relative;aspect-ratio:16/9.4;border-radius:8px 8px 0 0;overflow:hidden;background:var(--sky) var(--scene) 50% 30%/cover}
 .screen::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(8 14 24 / .25),rgb(8 14 24 / .5))}
@@ -555,6 +558,7 @@ and nobody on this call can see it.</textarea>
       </div>
       <div class="hint"><span id="hintT">pick a call app, then watch the notch</span><svg viewBox="0 0 60 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M50 42 C40 30 30 14 12 8"/><path d="M12 8 l10 -2 M12 8 l4 9"/></svg></div>
     </div></div>
+    <div class="base" aria-hidden="true"><i></i></div>
   </div>
   <div class="bf-layer" id="flock" aria-hidden="true"></div>
 </header>
