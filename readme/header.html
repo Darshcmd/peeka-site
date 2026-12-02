@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- The README header: the site's hero collage as one picture. ?day for the light version. -->
+<html lang="en">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Geist+Mono:wght@400&family=Caveat:wght@500&display=swap">
+<style>
+:root{--ink:#f6efdc;--soft:#dfe3ea;--sky:#0d1f2c;--night:1;--day:0;--scrim:radial-gradient(58% 52% at 50% 50%,rgb(6 16 28 / .6),transparent 72%),linear-gradient(transparent 60%,rgb(6 14 22 / .5))}
+:root.day{--ink:#14213f;--soft:#1f2d52;--sky:#6fa8c8;--night:0;--day:1;--scrim:radial-gradient(56% 58% at 50% 56%,rgb(250 244 228 / .82),rgb(250 244 228 / .35) 60%,transparent 80%)}
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent;width:1280px;height:600px;overflow:hidden}
+.card{position:relative;width:1280px;height:600px;border-radius:28px;overflow:hidden;background:var(--sky);isolation:isolate}
+.l{position:absolute;pointer-events:none}
+.sea{inset:-6% -2% auto;width:104%;height:112%;object-fit:cover;object-position:50% 22%}
+.sea.d{opacity:var(--day);object-position:50% 14%}.sea.n{opacity:var(--night)}
+.stars{left:0;right:0;top:0;height:46%;background:url(../art/garden-stars-1-night.webp) 0 0/820px auto repeat-x;opacity:calc(var(--night) * .8);mix-blend-mode:screen}
+.stars.two{background-image:url(../art/garden-stars-2-night.webp);background-position:260px 30px}
+.halo{width:240px;height:240px;border-radius:50%;left:calc(76% - 120px);top:calc(20% - 120px);background:radial-gradient(closest-side,rgb(255 244 205 / .42),rgb(255 244 205 / .1) 55%,transparent);opacity:var(--night)}
+.scrim{inset:0;background:var(--scrim)}
+.branches{left:-3%;top:-8%;width:44%;filter:drop-shadow(0 18px 18px rgb(0 0 0 / .3))}
+.branches img{width:100%;display:block;transform:scaleX(-1);-webkit-mask-image:linear-gradient(#000 78%,transparent 97%);mask-image:linear-gradient(#000 78%,transparent 97%)}
+.walkers{right:6%;bottom:9%;width:104px;opacity:var(--night);filter:drop-shadow(0 10px 10px rgb(0 0 0 / .4))}
+.walkers img{width:100%;display:block;rotate:-2deg}
+.fly{width:58px;filter:drop-shadow(6px 12px 6px rgb(0 0 0 / .32))}
+.fly img{width:100%;display:block}
+.notch{left:50%;top:0;translate:-50% 0;width:168px;height:34px;background:#000;border-radius:0 0 16px 16px;display:flex;justify-content:center;gap:7px;padding-top:8px;box-shadow:0 0 0 1.5px rgb(255 255 255 / .14)}
+.notch b{width:11px;height:15px;border-radius:50%;background:#fff;position:relative}
+.notch b::after{content:"";position:absolute;width:5px;height:7px;border-radius:50%;background:#000;left:4px;top:6px}
+.copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink);padding-top:24px}
+.brand{display:flex;align-items:center;gap:22px}
+.brand svg{filter:drop-shadow(0 8px 12px rgb(0 0 0 / .35))}
+.word{font:400 132px/.9 "Newsreader",Georgia,serif;letter-spacing:-.045em;text-shadow:0 2px 30px rgb(0 0 0 / .25)}
+:root.day .word,:root.day h1,:root.day .meta{text-shadow:0 0 22px rgb(255 250 238 / .95),0 0 6px rgb(255 250 238 / .9)}
+h1{font:400 44px/1.1 "Newsreader",Georgia,serif;letter-spacing:-.015em;margin-top:22px;text-shadow:0 2px 24px rgb(0 0 0 / .3)}
+h1 span{position:relative;white-space:nowrap}
+h1 svg{position:absolute;left:-14px;top:-10px;width:calc(100% + 28px);height:calc(100% + 18px);overflow:visible}
+h1 svg path{fill:none;stroke:#aab5f2;stroke-width:2.2;stroke-linecap:round}
+:root.day h1 svg path{stroke:#3d4f9e}
+.meta{font:400 17px "Geist Mono",ui-monospace,monospace;color:var(--soft);margin-top:26px;letter-spacing:.01em}
+.note{position:absolute;left:calc(50% + 100px);top:4px;font:500 25px/1 "Caveat",cursive;color:#fbf3d6;rotate:-3deg;text-align:left;display:flex;align-items:flex-start;gap:6px;text-shadow:0 1px 8px rgb(0 0 0 / .45)}
+:root.day .note{color:#c8433f;text-shadow:0 0 12px rgb(255 250 238 / .9)}
+.note svg{display:block;width:52px;height:32px;margin-top:0;flex:none}
+</style>
+<div class="card">
+  <img class="l sea n" src="../art/sea.webp" alt="">
+  <img class="l sea d" src="../art/sea-day.webp" alt="">
+  <div class="l stars"></div><div class="l stars two"></div>
+  <div class="l halo"></div>
+  <div class="l scrim"></div>
+  <div class="l walkers"><img src="../art/walkers.webp" alt=""></div>
+  <div class="l branches"><img src="../art/branches.webp" alt=""></div>
+  <div class="l fly" style="left:21%;top:80%;rotate:-14deg"><img src="../art/fly-cabbage-white.webp" alt=""></div>
+  <div class="l fly" style="left:8%;top:66%;width:66px;rotate:12deg"><img src="../art/fly-brimstone.webp" alt=""></div>
+  <div class="l fly" style="right:17%;top:12%;width:48px;rotate:20deg"><img src="../art/fly-small-blue.webp" alt=""></div>
+  <div class="l notch"><b></b><b></b></div>
+  <div class="note"><svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M60 30 C44 32 26 26 8 12"/><path d="M8 12 l4 11 M8 12 l11 1"/></svg><span>it peeks from<br>your notch</span></div>
+  <div class="copy">
+    <div class="brand">
+      <svg width="104" height="104" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="t"><rect x="4" y="4" width="92" height="92" rx="24"/></clipPath></defs><rect x="4" y="4" width="92" height="92" rx="24" fill="#fff"/><g clip-path="url(#t)"><path d="M28 0h44v18a12 12 0 0 1-12 12h-20a12 12 0 0 1-12-12z" fill="#111"/><circle cx="42" cy="17" r="6.5" fill="#fff"/><circle cx="58" cy="17" r="6.5" fill="#fff"/><circle cx="43" cy="19" r="3.2" fill="#111"/><circle cx="59" cy="19" r="3.2" fill="#111"/><path d="M28 52H72M28 64H62M28 76H68" stroke="#111" stroke-width="5" stroke-linecap="round"/></g><rect x="5.5" y="5.5" width="89" height="89" rx="22.5" fill="none" stroke="#111" stroke-width="3"/></svg>
+      <div class="word">peeka</div>
+    </div>
+    <h1>your words, right under the <span>camera.<svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path d="M182 14 C120 2 30 10 14 46 C0 82 90 104 170 98 C250 92 300 70 286 40 C272 12 200 6 150 12"/></svg></span></h1>
+    <p class="meta">a teleprompter for your macbook’s notch &nbsp;/&nbsp; free for macOS</p>
+  </div>
+</div>
+<script>if(location.search.includes('day'))document.documentElement.classList.add('day')</script>
