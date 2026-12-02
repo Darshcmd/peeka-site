@@ -1,6 +1,13 @@
 (()=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const phone=matchMedia('(max-width: 760px)');
+
+/* the sea paintings: fetch only the one for the theme you're looking at, and the other when you switch */
+const lightQ=matchMedia('(prefers-color-scheme: light)');
+function syncSea(){const t=document.documentElement.dataset.theme,day=t?t==='light':lightQ.matches;
+  document.querySelectorAll(`img.sea.${day?'day':'night'}[data-src]`).forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')})}
+syncSea();lightQ.addEventListener('change',syncSea);
+new MutationObserver(syncSea).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 const rand=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.min(Math.max(v,a),b), DEG=Math.PI/180;
 
 /* the mark: a white tile in black ink, the notch on its top edge with two eyes peeking out */
@@ -117,7 +124,7 @@ function step(b,dt){
   const hx=x-(dy/len)*bob,hy=y+(dx/len)*bob;
   const want=Math.atan2(dx,-dy)/DEG;let diff=((want-b.hd)%360+540)%360-180;b.hd+=diff*Math.min(1,dt*7);
   /* a pointer close by nudges it off course */
-  const r=hero.getBoundingClientRect(),pdx=hx-(px-r.left),pdy=hy-(py-r.top),pd=Math.hypot(pdx,pdy);
+  const r=heroRect,pdx=hx-(px-r.left),pdy=hy-(py-r.top),pd=Math.hypot(pdx,pdy);
   if(pd<90&&!L.landing&&L.t>.4){b.x=hx;b.y=hy;b.hd=Math.atan2(pdx,-pdy)/DEG;plan(b,airPoint(),false);return draw(b,hx,hy,b.hd,b.lift,wing)}
   b.x=hx;b.y=hy;draw(b,hx,hy,b.hd,b.lift,wing);
   if(u>=1){
@@ -140,12 +147,15 @@ addEventListener('resize',()=>{clearTimeout(window._rm);window._rm=setTimeout(()
 document.fonts?.ready.then(measure);
 
 /* one clock for the hero */
-let heroOn=true;new IntersectionObserver(([e])=>{heroOn=e.isIntersecting}).observe(hero);
-let last=performance.now();
+let heroOn=true,heroRect=hero.getBoundingClientRect(),last=performance.now(),heroLoop=false;
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(!reduce&&heroOn&&!document.hidden){parallax();for(const b of flock)if(b.live)step(b,dt)}
+  if(reduce||!heroOn||document.hidden){heroLoop=false;return}
+  heroRect=hero.getBoundingClientRect();parallax();for(const b of flock)if(b.live)step(b,dt);
   requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+function wakeHero(){if(heroLoop||reduce||!heroOn||document.hidden)return;heroLoop=true;last=performance.now();requestAnimationFrame(frame)}
+new IntersectionObserver(([e])=>{heroOn=e.isIntersecting;wakeHero()}).observe(hero);
+document.addEventListener('visibilitychange',wakeHero);
+wakeHero();
 
 /* ---------- the laptop: a small working peeka ---------- */
 const notch=document.getElementById('notch'),reel=document.getElementById('reel'),reelBox=reel.parentElement,ta=document.getElementById('script');
@@ -173,7 +183,7 @@ const sideBtns=[...document.querySelectorAll('.side button')];
 const HINTS={interview:'pick a call app, then watch the notch',script:'press play and read it in the notch',meet:'tap a phrase, then watch the notch',practice:'answer out loud, the question waits up top'};
 const hintT=document.getElementById('hintT');
 function setHint(k){const t=HINTS[k];if(!hintT||hintT.textContent===t)return;hintT.classList.add('swap');setTimeout(()=>{hintT.textContent=t;hintT.classList.remove('swap')},220)}
-function setMode(m){mode=m;setHint(m);sideBtns.forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
+function setMode(m){mode=m;queueMicrotask(()=>wakeDemo());setHint(m);sideBtns.forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
   document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.p!==m);
   if(m!=='script'&&playing)togglePlay(false);
   renderNotch();if(m!=='script'||ivOn)open(true);closeSoon(2600)}
@@ -182,7 +192,7 @@ sideBtns.forEach((b,i)=>{b.addEventListener('click',()=>setMode(b.dataset.m));
 /* prompter */
 ta.addEventListener('input',()=>{if(!ivOn)loadScript()});
 const playBtn=document.getElementById('play');
-function togglePlay(v=!playing){playing=v;playBtn.textContent=v?'Pause':'Play';playBtn.classList.toggle('on',v);
+function togglePlay(v=!playing){playing=v;if(v)queueMicrotask(()=>wakeDemo());playBtn.textContent=v?'Pause':'Play';playBtn.classList.toggle('on',v);
   if(v){if(ivOn)return;if(reel.querySelector('.dim')&&off>reel.scrollHeight-60)loadScript();open(true);glow()}else closeSoon(1200)}
 playBtn.addEventListener('click',()=>togglePlay());
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{scrollMode=b.dataset.scroll;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));loadScript()}));
@@ -223,7 +233,7 @@ function ivStep(dt){const [q]=QA[iv.q%QA.length],qw=q.split(' ');iv.t+=dt;paceTi
     const cur=aSpans[Math.min(iv.said,aSpans.length-1)];const target=Math.max(0,cur.offsetTop-21);iv.off+=(target-iv.off)*.1;aEl.style.transform=`translateY(${-iv.off}px)`;
     if(iv.said>=aSpans.length&&iv.t>1600){iv.q++;ivRound()}}
 }
-function setInterview(v,appName='Google Meet'){ivOn=v;setHint(mode);document.querySelector('.hint').classList.toggle('off',v);
+function setInterview(v,appName='Google Meet'){ivOn=v;if(v)queueMicrotask(()=>wakeDemo());setHint(mode);document.querySelector('.hint').classList.toggle('off',v);
   document.querySelectorAll('.chips button').forEach(c=>c.setAttribute('aria-disabled',v));
   document.getElementById('meetHint').textContent=v?'Interview mode is running. End it to use meeting commands.':'Say “peeka” and what you need. Tap one to hear it.';
   callwin.hidden=!v;app.classList.toggle('min',v);notch.classList.toggle('live',v);
@@ -261,7 +271,8 @@ notch.addEventListener('focus',()=>open(true));notch.addEventListener('blur',()=
 addEventListener('keydown',e=>{if(!(e.ctrlKey&&e.altKey&&e.metaKey))return;const k=e.key.toLowerCase();
   if(k==='p'){e.preventDefault();setMode('script');togglePlay()}else if(k==='i'){e.preventDefault();setMode('interview');setInterview(!ivOn)}});
 loadScript();renderNotch();
-let lt=performance.now();(function tick(t){const dt=Math.min(50,t-lt);lt=t;
+let lt=performance.now(),demoLoop=false;function tick(t){const dt=Math.min(50,t-lt);lt=t;
+  if(!(ivOn||playing&&mode==='script')||reduce||document.hidden){demoLoop=false;return}
   if(ivOn&&!reduce)ivStep(dt);
   if(playing&&!ivOn&&mode==='script'&&!reduce){
     if(scrollMode==='steady'){off+=dt*.018*speed;if(off>reel.scrollHeight-40)off=0}
@@ -269,7 +280,9 @@ let lt=performance.now();(function tick(t){const dt=Math.min(50,t-lt);lt=t;
       const cur=spans[Math.min(wi,spans.length-1)];if(cur){const target=Math.max(0,cur.offsetTop-26);off+=(target-off)*.08}
       if(wi>=spans.length&&wordClock>1500)loadScript()}
     reel.style.transform=`translateY(${-off}px)`}
-  requestAnimationFrame(tick)})(lt);
+  requestAnimationFrame(tick)}
+function wakeDemo(){if(demoLoop)return;demoLoop=true;lt=performance.now();requestAnimationFrame(tick)}
+document.addEventListener('visibilitychange',wakeDemo);
 if(!reduce)setTimeout(()=>{open(true);glow(1100);closeSoon(3200)},2400);
 
 /* ---------- trailers ---------- */

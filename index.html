@@ -10,7 +10,10 @@
 <meta property="og:description" content="A teleprompter that peeks from your MacBook's notch. Free for macOS.">
 <meta property="og:image" content="https://darshcmd.github.io/peeka-site/assets/icon.png">
 <link rel="icon" href="assets/icon.png">
+<link rel="preload" as="image" href="art/sea.webp" media="(prefers-color-scheme: dark), (prefers-color-scheme: no-preference)" fetchpriority="high">
+<link rel="preload" as="image" href="art/sea-day.webp" media="(prefers-color-scheme: light)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist+Mono:wght@400;500&family=Caveat:wght@500&display=swap">
 <style>
 /* layout: a framed collage hero (painted sea, cut-out branches and walkers, live notch on top),
@@ -179,6 +182,27 @@ section.s{padding-block:120px 0}
 .launch button:hover{background:#f0ecff}
 .app{transition:opacity .35s,scale .35s var(--ease)}
 .app.min{opacity:0;scale:.92;pointer-events:none}
+/* the demo windows follow the page: light paper by day, a dark macOS window at night */
+.app,.win{--w-bg:rgb(248 244 236 / .97);--w-ink:#24202e;--w-dim:#5b5568;--w-mute:#777;--w-tl:#555;--w-bar:rgb(0 0 0 / .05);--w-side:rgb(0 0 0 / .035);--w-line:rgb(0 0 0 / .07);--w-card:#fff;--w-ring:rgb(0 0 0 / .08);--w-hover:#f0ecff;--w-seg:rgb(0 0 0 / .06);--w-sel:#fff;--w-on:#24202e;--w-link:#6c5ad6}
+:root[data-theme="dark"] :is(.app,.win){--w-bg:rgb(37 36 45 / .97);--w-ink:#ece9f4;--w-dim:#aaa5b9;--w-mute:#8e899c;--w-tl:#b5b0c3;--w-bar:rgb(255 255 255 / .045);--w-side:rgb(255 255 255 / .03);--w-line:rgb(255 255 255 / .08);--w-card:rgb(255 255 255 / .065);--w-ring:rgb(255 255 255 / .09);--w-hover:rgb(143 123 255 / .18);--w-seg:rgb(255 255 255 / .07);--w-sel:rgb(255 255 255 / .15);--w-on:#4b4562;--w-link:#aa9cff;color-scheme:dark}
+@media not (prefers-color-scheme:light){:root:not([data-theme="light"]) :is(.app,.win){--w-bg:rgb(37 36 45 / .97);--w-ink:#ece9f4;--w-dim:#aaa5b9;--w-mute:#8e899c;--w-tl:#b5b0c3;--w-bar:rgb(255 255 255 / .045);--w-side:rgb(255 255 255 / .03);--w-line:rgb(255 255 255 / .08);--w-card:rgb(255 255 255 / .065);--w-ring:rgb(255 255 255 / .09);--w-hover:rgb(143 123 255 / .18);--w-seg:rgb(255 255 255 / .07);--w-sel:rgb(255 255 255 / .15);--w-on:#4b4562;--w-link:#aa9cff;color-scheme:dark}}
+.app,.win{background:var(--w-bg);color:var(--w-ink);transition:background-color .4s,opacity .35s,scale .35s var(--ease)}
+.app .tb,.win .tb{background:var(--w-bar);color:var(--w-tl)}
+.win textarea,.pane textarea{color:var(--w-ink)}
+.win .foot{border-top-color:var(--w-line);color:var(--w-mute)}
+.side{background:var(--w-side);border-right-color:var(--w-line)}
+.side button{color:var(--w-dim)}
+.side button:hover{background:var(--w-bar);color:var(--w-ink)}
+.side button[aria-selected="true"]{background:var(--w-sel);color:var(--w-ink)}
+.pane p,.app .spd{color:var(--w-dim)}
+.seg{background:var(--w-seg)}
+.seg button{color:var(--w-dim)}
+.seg button[aria-pressed="true"]{background:var(--w-sel);color:var(--w-ink)}
+.chips button,.launch button,.box{background:var(--w-card);box-shadow:inset 0 0 0 1px var(--w-ring)}
+.chips button:hover,.launch button:hover{background:var(--w-hover)}
+.chips button[aria-disabled="true"]{background:var(--w-card)}
+.app .play.on{background:var(--w-on)}
+.ghost{color:var(--w-link)}
 .callwin{position:absolute;left:6%;right:6%;top:186px;bottom:5%;z-index:2;background:#1b1a22;border-radius:10px;overflow:hidden;box-shadow:0 24px 50px -20px rgb(0 0 0 / .8);display:flex;flex-direction:column;animation:pop .4s var(--ease) both}
 .callwin[hidden]{display:none}
 @keyframes pop{from{opacity:0;scale:.94}}
@@ -492,14 +516,14 @@ footer.site{margin-top:70px}
 
 <!-- ================= HERO ================= -->
 <header class="hero" id="top">
-  <img class="layer sea night" data-depth="0.06" data-tilt="5" src="art/sea.webp" alt="">
-  <img class="layer sea day" data-depth="0.06" data-tilt="5" src="art/sea-day.webp" alt="">
+  <img class="layer sea night" data-depth="0.06" data-tilt="5" data-src="art/sea.webp" alt="" fetchpriority="high">
+  <img class="layer sea day" data-depth="0.06" data-tilt="5" data-src="art/sea-day.webp" alt="" fetchpriority="high">
   <div class="layer stars" data-depth="0.03"></div>
   <div class="layer stars two" data-depth="0.04"></div>
   <div class="layer halo" data-depth="0.06" data-tilt="5"></div>
   <div class="layer scrim"></div>
-  <div class="layer walkers" data-depth="0.22" data-tilt="12"><img src="art/walkers.webp" alt=""></div>
-  <div class="layer branches" data-depth="0.34" data-tilt="18"><img src="art/branches.webp" alt=""></div>
+  <div class="layer walkers" data-depth="0.22" data-tilt="12"><img decoding="async" src="art/walkers.webp" alt=""></div>
+  <div class="layer branches" data-depth="0.34" data-tilt="18"><img decoding="async" src="art/branches.webp" alt=""></div>
 
   <nav class="bar" aria-label="main">
     <a class="brand" href="#top"><span data-mark="44"></span>peeka</a>
@@ -603,9 +627,9 @@ and nobody on this call can see it.</textarea>
     <p>a short film of peeka at a live interview, a talk, a team call and a practice round.</p>
   </div>
   <div class="film" id="film" data-scene="open">
-    <img class="f-bg" src="art/sea.webp" alt="">
+    <img loading="lazy" decoding="async" class="f-bg" src="art/sea.webp" alt="">
     <div class="f-scrim"></div>
-    <img class="f-branch" src="art/branches.webp" alt="">
+    <img loading="lazy" decoding="async" class="f-branch" src="art/branches.webp" alt="">
 
     <div class="sc f-call" data-s="call notch">
       <div class="f-mac"><div class="f-scr">
@@ -637,23 +661,23 @@ and nobody on this call can see it.</textarea>
     </div>
 
     <div class="sc f-prac" data-s="prac">
-      <div class="f-card q"><img src="art/tape-periwinkle.webp" alt=""><span>asked</span>tell me about a hard tradeoff you made.</div>
-      <div class="f-card a" data-at="1.4"><img src="art/tape-butter.webp" alt=""><span>notes</span>
+      <div class="f-card q"><img loading="lazy" decoding="async" src="art/tape-periwinkle.webp" alt=""><span>asked</span>tell me about a hard tradeoff you made.</div>
+      <div class="f-card a" data-at="1.4"><img loading="lazy" decoding="async" src="art/tape-butter.webp" alt=""><span>notes</span>
         <p data-at="2.2">148 words a minute, steady</p><p data-at="3">“like” twice, nothing else</p><p data-at="3.8">lead with the decision, then why.</p></div>
       <div class="f-wave small" id="fwave2"></div>
     </div>
 
     <div class="sc f-priv" data-s="priv">
-      <div class="f-clip" data-at=".2"><img src="art/tape-cream.webp" alt="">your voice turns into text on this mac.</div>
-      <div class="f-clip" data-at=".9"><img src="art/tape-periwinkle.webp" alt="">ai is optional and uses your own key.</div>
-      <div class="f-clip" data-at="1.6"><img src="art/tape-butter.webp" alt="">people on the call never see it.</div>
+      <div class="f-clip" data-at=".2"><img loading="lazy" decoding="async" src="art/tape-cream.webp" alt="">your voice turns into text on this mac.</div>
+      <div class="f-clip" data-at=".9"><img loading="lazy" decoding="async" src="art/tape-periwinkle.webp" alt="">ai is optional and uses your own key.</div>
+      <div class="f-clip" data-at="1.6"><img loading="lazy" decoding="async" src="art/tape-butter.webp" alt="">people on the call never see it.</div>
     </div>
 
     <div class="sc f-end" data-s="end">
       <span data-mark="120"></span>
       <h3>peeka</h3>
       <a class="btn torn" href="#download">download for mac, free</a>
-      <img class="f-fly a" src="art/fly-brimstone.webp" alt=""><img class="f-fly b" src="art/fly-cabbage-white.webp" alt="">
+      <img loading="lazy" decoding="async" class="f-fly a" src="art/fly-brimstone.webp" alt=""><img loading="lazy" decoding="async" class="f-fly b" src="art/fly-cabbage-white.webp" alt="">
     </div>
 
     <p class="f-cap" id="fcap" aria-live="polite"></p>
@@ -715,12 +739,12 @@ and nobody on this call can see it.</textarea>
 <section class="s" style="position:relative">
   <h2>a few promises.</h2>
   <div class="board-wall">
-    <div class="clipw"><img class="tape" src="art/tape-cream.webp" alt=""><div class="clip torn" data-amp="3.5"><span class="hand">invisible</span>peeka’s windows stay out of zoom, meet and most screen recorders.</div></div>
-    <div class="clipw"><img class="tape" src="art/tape-periwinkle.webp" alt=""><div class="clip torn" data-amp="3.5"><span class="hand">on your mac</span>speech turns into text on this mac. your voice never leaves it.</div></div>
-    <div class="clipw"><img class="tape" src="art/tape-butter.webp" alt=""><div class="clip torn" data-amp="3.5"><span class="hand">your keys</span>ai is optional and uses your own key, kept in the macOS keychain.</div></div>
+    <div class="clipw"><img loading="lazy" decoding="async" class="tape" src="art/tape-cream.webp" alt=""><div class="clip torn" data-amp="3.5"><span class="hand">invisible</span>peeka’s windows stay out of zoom, meet and most screen recorders.</div></div>
+    <div class="clipw"><img loading="lazy" decoding="async" class="tape" src="art/tape-periwinkle.webp" alt=""><div class="clip torn" data-amp="3.5"><span class="hand">on your mac</span>speech turns into text on this mac. your voice never leaves it.</div></div>
+    <div class="clipw"><img loading="lazy" decoding="async" class="tape" src="art/tape-butter.webp" alt=""><div class="clip torn" data-amp="3.5"><span class="hand">your keys</span>ai is optional and uses your own key, kept in the macOS keychain.</div></div>
   </div>
-  <img class="specimen" src="art/large-white.webp" alt="" style="width:92px;right:-10px;top:96px;rotate:14deg">
-  <img class="specimen" src="art/green-veined.webp" alt="" style="width:74px;left:-22px;bottom:-40px;rotate:-18deg">
+  <img loading="lazy" decoding="async" class="specimen" src="art/large-white.webp" alt="" style="width:92px;right:-10px;top:96px;rotate:14deg">
+  <img loading="lazy" decoding="async" class="specimen" src="art/green-veined.webp" alt="" style="width:74px;left:-22px;bottom:-40px;rotate:-18deg">
 </section>
 
 <!-- ================= TIMELINE ================= -->
@@ -771,7 +795,7 @@ and nobody on this call can see it.</textarea>
 <section class="s">
   <h2>made by one person, slowly.</h2>
   <div class="maker">
-    <div class="polaroid"><img class="tape" src="art/tape-cream.webp" alt=""><div><span data-mark="104"></span></div><span>darsh</span></div>
+    <div class="polaroid"><img loading="lazy" decoding="async" class="tape" src="art/tape-cream.webp" alt=""><div><span data-mark="104"></span></div><span>darsh</span></div>
     <div style="flex:1;min-width:240px">
       <p style="color:var(--ink-soft)">hi, i’m darsh. i made peeka because i kept looking down at my notes in interviews. if it helps you look up instead, that’s the whole point.</p>
       <div class="cta" style="justify-content:flex-start;margin-top:22px"><a class="btn torn" href="https://buymeacoffee.com/darshsoni" target="_blank" rel="noopener">buy me a coffee</a><a class="quiet" href="https://github.com/Darshcmd" target="_blank" rel="noopener">github</a></div>
@@ -782,7 +806,7 @@ and nobody on this call can see it.</textarea>
 
 <dialog class="support" id="support" aria-labelledby="supportT">
   <div class="note-w">
-    <img class="tape" src="art/tape-butter.webp" alt="">
+    <img loading="lazy" decoding="async" class="tape" src="art/tape-butter.webp" alt="">
     <div class="sheet torn" data-amp="2">
       <button class="x" type="button" aria-label="close">&times;</button>
       <span class="hand" id="supportT">thank you for keeping peeka going</span>
@@ -790,7 +814,7 @@ and nobody on this call can see it.</textarea>
       <div class="ways">
         <a class="way" href="https://buymeacoffee.com/darshsoni" target="_blank" rel="noopener"><b>buy me a coffee</b><small>cards, apple pay or google pay, from anywhere.</small></a>
         <div class="way upi" hidden>
-          <img alt="UPI QR code for paying darsh" width="124" height="124">
+          <img loading="lazy" decoding="async" alt="UPI QR code for paying darsh" width="124" height="124">
           <div><b>pay by UPI</b><small>scan with any UPI app, in India.</small><code></code><a class="quiet open" href="#">open my UPI app</a></div>
         </div>
       </div>
@@ -799,8 +823,8 @@ and nobody on this call can see it.</textarea>
 </dialog>
 
 <section class="closing" id="download">
-  <img class="layer sea night" src="art/sea.webp" alt="">
-  <img class="layer sea day" src="art/sea-day.webp" alt="">
+  <img class="layer sea night" data-src="art/sea.webp" alt="" loading="lazy">
+  <img class="layer sea day" data-src="art/sea-day.webp" alt="" loading="lazy">
   <div class="layer scrim"></div>
   <h2>look up. peeka has the words.</h2>
   <div class="cta"><a class="btn torn" href="https://github.com/Darshcmd/peeka-site/releases/latest/download/Peeka.dmg"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>download for mac</a></div>
@@ -827,4 +851,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 </footer>
 </div>
 
-<script src="site.js?v=795e3a2"></script>
+<script src="site.js?v=3cbbcd89"></script>
