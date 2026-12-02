@@ -415,6 +415,31 @@ kbd{font:400 12px var(--mono);background:var(--paper-2);color:var(--ink);padding
 .faq summary:hover{color:var(--accent)}
 .faq details p{padding:0 4px 24px;color:var(--ink-soft);max-width:36em}
 
+/* ================= support note ================= */
+.support{border:0;padding:0;margin:auto;background:none;color:var(--ink);width:min(430px,calc(100vw - 32px));max-width:none;overflow:visible}
+.support::backdrop{background:rgb(6 9 7 / .55);backdrop-filter:blur(3px)}
+.support[open] .note-w{animation:land .6s var(--ease) both}
+.note-w{position:relative;rotate:-1deg}
+.note-w .tape{position:absolute;z-index:2;top:-15px;left:50%;width:118px;translate:-50% 0;rotate:-3deg;pointer-events:none}
+.sheet{position:relative;background:var(--paper-2) url(art/page-night.webp) 0 0/256px;box-shadow:var(--shadow);padding:42px 28px 26px;font-size:17px;line-height:1.45}
+:root[data-theme="light"] .sheet{background-image:url(art/page-day.webp)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .sheet{background-image:url(art/page-day.webp)}}
+.sheet .hand{font:500 30px/1.05 var(--hand);color:var(--pencil);display:block;margin-bottom:10px;padding-right:28px}
+.sheet>p{color:var(--ink-soft)}
+.sheet .x{position:absolute;top:16px;right:14px;width:34px;height:34px;border:0;background:none;color:var(--ink-dim);font:400 24px/1 var(--serif);cursor:pointer;border-radius:50%}
+.sheet .x:hover{color:var(--ink)}
+.ways{display:grid;gap:14px;margin-top:22px}
+.way{display:block;text-decoration:none;color:inherit;border-top:1px dashed var(--rule-strong);padding-top:14px}
+.way b{display:block;font:400 14px var(--mono);color:var(--ink)}
+.way small{display:block;color:var(--ink-dim);font-size:14px;margin-top:3px}
+a.way:hover b{text-decoration:underline;text-underline-offset:5px}
+.way.upi{display:flex;gap:16px;align-items:center}
+.way.upi[hidden]{display:none}
+.way.upi img{width:124px;height:124px;background:#fff;padding:7px;rotate:1.5deg;box-shadow:0 8px 18px -12px #000;image-rendering:pixelated;flex:none}
+.way.upi code{display:block;font:400 13px var(--mono);margin-top:8px;color:var(--ink-soft);word-break:break-all}
+.way.upi .open{display:none;margin-top:6px;padding:8px 0}
+@media (pointer:coarse){.way.upi .open{display:inline-flex}}
+@media (max-width:420px){.way.upi{flex-direction:column;align-items:flex-start}}
 /* ================= maker ================= */
 .maker{display:flex;gap:40px;align-items:center;margin-top:44px;flex-wrap:wrap}
 .polaroid{position:relative;background:var(--paper);padding:12px 12px 42px;rotate:-3deg;box-shadow:var(--shadow);width:190px}
@@ -754,6 +779,24 @@ and nobody on this call can see it.</textarea>
   </div>
 </section>
 </main>
+
+<dialog class="support" id="support" aria-labelledby="supportT">
+  <div class="note-w">
+    <img class="tape" src="art/tape-butter.webp" alt="">
+    <div class="sheet torn" data-amp="2">
+      <button class="x" type="button" aria-label="close">&times;</button>
+      <span class="hand" id="supportT">thank you for keeping peeka going</span>
+      <p>peeka is free while it’s in beta. if it helped you look up, here’s how to say thanks.</p>
+      <div class="ways">
+        <a class="way" href="https://buymeacoffee.com/darshsoni" target="_blank" rel="noopener"><b>buy me a coffee</b><small>cards, apple pay or google pay, from anywhere.</small></a>
+        <div class="way upi" hidden>
+          <img alt="UPI QR code for paying darsh" width="124" height="124">
+          <div><b>pay by UPI</b><small>scan with any UPI app, in India.</small><code></code><a class="quiet open" href="#">open my UPI app</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <section class="closing" id="download">
   <img class="layer sea night" src="art/sea.webp" alt="">

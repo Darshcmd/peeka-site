@@ -348,6 +348,24 @@ if(!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersec
 /* ---------- theme ---------- */
 const root=document.documentElement;
 document.getElementById('theme').addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':!matchMedia('(prefers-color-scheme: light)').matches;root.dataset.theme=dark?'light':'dark'});
+
+/* Support note: "buy me a coffee" links open a small note with ways to say thanks.
+   Set UPI to a UPI ID (and add assets/upi-qr.png) to show the UPI option. */
+(()=>{
+  const UPI='';
+  const dlg=document.getElementById('support');if(!dlg||!dlg.showModal)return;
+  if(UPI){const box=dlg.querySelector('.upi');box.hidden=false;box.querySelector('code').textContent=UPI;box.querySelector('img').src='assets/upi-qr.png';
+    box.querySelector('.open').href=`upi://pay?pa=${encodeURIComponent(UPI)}&pn=Peeka&cu=INR`}
+  let back=null;
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href*="buymeacoffee.com"]');
+    if(!a||dlg.contains(a)||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    e.preventDefault();back=a;dlg.showModal();tear(dlg.querySelector('.sheet'));
+  });
+  dlg.querySelector('.x').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('close',()=>{back&&back.focus()});
+})();
 })();
 
 /* Visit counts with GoatCounter: no cookies, nothing stored on your device, no personal data.
