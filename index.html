@@ -397,6 +397,15 @@ kbd{font:400 12px var(--mono);background:var(--paper-2);color:var(--ink);padding
 .link{font:400 13px var(--mono);text-underline-offset:5px;display:inline-block;margin-top:20px;color:var(--ink-soft)}
 
 /* ================= faq ================= */
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps li{background:var(--paper);padding:20px 20px 24px;border-radius:6px;box-shadow:var(--shadow),inset 0 0 0 1px var(--rule)}
+.steps b{display:block;font:500 40px/1 var(--hand);color:var(--pencil)}
+.steps h3{font-size:21px;font-weight:400;line-height:1.2;margin:10px 0 8px;letter-spacing:-.01em}
+.steps p{color:var(--ink-soft);font-size:15.5px;line-height:1.5;margin:0}
+.steps code{font:400 13px var(--mono);color:var(--ink);background:var(--paper-2);padding:1px 5px;border-radius:4px}
+.steps em{font-style:normal;color:var(--ink)}
+@media (max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
 .faq{margin-top:44px;border-top:1px solid var(--rule-strong)}
 .faq details{border-bottom:1px solid var(--rule)}
 .faq summary{list-style:none;cursor:pointer;padding:22px 4px;font-size:23px;letter-spacing:-.01em;transition:color .1s}
@@ -415,6 +424,7 @@ kbd{font:400 12px var(--mono);background:var(--paper-2);color:var(--ink);padding
 /* ================= closing ================= */
 .closing{position:relative;margin:140px 16px 0;border-radius:22px;overflow:hidden;text-align:center;padding:120px 20px 110px;color:var(--hero-ink)}
 .closing .sea{inset:0;width:100%;height:100%;object-position:50% 60%}
+.closing .soon a{color:inherit;text-underline-offset:4px}
 .closing .soon{position:relative;margin:14px 0 0;font:400 15px var(--mono);color:var(--hero-ink);opacity:.85}
 .closing .scrim{background:rgb(6 14 22 / .35)}
 :root[data-theme="light"] .closing .scrim{background:rgb(255 250 240 / .3)}
@@ -467,6 +477,7 @@ footer.site{margin-top:70px}
   <nav class="bar" aria-label="main">
     <a class="brand" href="#top"><span data-mark="44"></span>peeka</a>
     <div class="navr">
+      <a class="pill hide-s" href="#install">install</a>
       <a class="pill hide-s" href="#faq">questions</a>
       <a class="pill" href="#download">download</a>
       <button class="pill round" id="theme" aria-label="switch theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
@@ -698,8 +709,23 @@ and nobody on this call can see it.</textarea>
     <li><time>29.xi.2026</time>interview mode and practice rounds.</li>
     <li><time>30.xi.2026</time>a butterfly shows you around.</li>
     <li><time>2.xii.2026</time>peeka 1.1, free to download.</li>
+    <li><time>3.xii.2026</time>peeka 1.2: live interview replies and a proper installer.</li>
   </ol></div>
   <a class="link" href="https://github.com/Darshcmd/peeka-site/releases">read the changelog</a>
+</section>
+
+<!-- ================= INSTALL ================= -->
+<section class="s" id="install">
+  <div class="head">
+    <h2>install it like any mac app.</h2>
+    <p>about a minute, start to finish. you only do the third step once.</p>
+  </div>
+  <ol class="steps">
+    <li><b>1</b><h3>download peeka</h3><p>get <code>Peeka.dmg</code> from the button below. it’s free and about 2&nbsp;MB.</p></li>
+    <li><b>2</b><h3>drag it into Applications</h3><p>open the file you downloaded. a window shows peeka and your Applications folder; drag one onto the other, then eject the disk.</p></li>
+    <li><b>3</b><h3>open it the first time</h3><p>open peeka from Applications. if macOS says it can’t check the app, go to <code>System Settings › Privacy &amp; Security</code>, scroll down and click <em>Open Anyway</em>.</p></li>
+    <li><b>4</b><h3>say yes, then hover the notch</h3><p>allow the microphone and speech recognition when asked; interview mode also asks to hear your call’s audio. peeka lives in your menu bar and your notch, and a butterfly shows you around.</p></li>
+  </ol>
 </section>
 
 <!-- ================= FAQ ================= -->
@@ -710,7 +736,7 @@ and nobody on this call can see it.</textarea>
     <details><summary>what does interview mode do?</summary><p>it opens google meet, zoom, teams, webex, slack or facetime and stays on top. it turns each question from the other side into text, writes a reply in your words, and scrolls it as you speak. when you finish, it waits for the next question. replies use your own ai key.</p></details>
     <details><summary>is it free?</summary><p>yes, while it’s in beta. if it helps you, a coffee keeps it going.</p></details>
     <details><summary>which macs does it work on?</summary><p>macOS 14 or later. it’s shaped for notched macbooks and shows a small pill at the top of other screens. windows and linux versions are coming soon.</p></details>
-    <details><summary>macOS says it can’t check the app.</summary><p>peeka isn’t notarized yet. right-click the app, choose open, then open again. you only do this once.</p></details>
+    <details><summary>macOS says it can’t check the app.</summary><p>peeka isn’t notarized by apple yet, so the first time you open it macOS asks you to confirm. go to System Settings › Privacy &amp; Security, scroll down and click Open Anyway. you only do this once. <a class="link" href="#install">see the install steps</a></p></details>
   </div>
 </section>
 
@@ -732,13 +758,13 @@ and nobody on this call can see it.</textarea>
   <img class="layer sea day" src="art/sea-day.webp" alt="">
   <div class="layer scrim"></div>
   <h2>look up. peeka has the words.</h2>
-  <div class="cta"><a class="btn torn" href="https://github.com/Darshcmd/peeka-site/releases/latest/download/Peeka.zip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>download for mac</a></div>
-  <p class="soon">windows and linux coming soon</p>
+  <div class="cta"><a class="btn torn" href="https://github.com/Darshcmd/peeka-site/releases/latest/download/Peeka.dmg"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>download for mac</a></div>
+  <p class="soon">for macOS 14 and later, Apple silicon and Intel. <a href="#install">how to install</a><br>windows and linux coming soon</p>
 </section>
 
 <div class="wrap">
 <footer class="site">
-  <nav class="links" aria-label="footer"><a href="#download">download</a><a href="#features">features</a><a href="#faq">questions</a><a href="https://github.com/Darshcmd/peeka-site/releases">changelog</a><a href="https://buymeacoffee.com/darshsoni" target="_blank" rel="noopener">coffee</a><a href="https://github.com/Darshcmd" target="_blank" rel="noopener">github</a></nav>
+  <nav class="links" aria-label="footer"><a href="#download">download</a><a href="#features">features</a><a href="#install">install</a><a href="#faq">questions</a><a href="https://github.com/Darshcmd/peeka-site/releases">changelog</a><a href="https://buymeacoffee.com/darshsoni" target="_blank" rel="noopener">coffee</a><a href="https://github.com/Darshcmd" target="_blank" rel="noopener">github</a></nav>
   <div class="fine"><span>free for macOS 14 and later, windows and linux coming soon, made by darsh in 2026</span><a href="#top">back to top</a></div>
   <details class="credits"><summary>pictures and credits</summary>
     <p>the night sea, the day sea (ryuga island, 1926) and the cherry branches come from woodblock prints by kawase hasui and hiroshi yoshida, and the pressed butterflies from 19th-century natural history plates, all in the public domain. the flying butterflies, tapes, papers and stars are from the hibi website by schmayterling, used under the mit license below.</p>
