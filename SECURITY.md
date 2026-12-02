@@ -12,7 +12,8 @@ Say what you found, which version of Peeka you were on (Peeka › About Peeka), 
 - **Only text leaves your Mac.** In interview mode, recaps and notes, the text is sent to the AI model you choose, using your own API key.
 - **API keys live in the macOS Keychain.** Nothing else stores them. They are only sent over https, except to models running on your own Mac.
 - **Peeka's windows are marked private**, so most screen-sharing and recording apps leave them out. Test this once with your own setup before something important.
-- **No analytics, tracking or accounts.**
+- **The app has no analytics, tracking or accounts.**
+- **The website counts visits with [GoatCounter](https://www.goatcounter.com).** It uses no cookies and stores nothing on your device. It counts page views, the first time you try the demo, and clicks on the download button. Your IP address isn't stored.
 
 ## Supported versions
 

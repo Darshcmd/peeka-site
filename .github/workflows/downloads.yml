@@ -1,0 +1,42 @@
+# Once a day, saves how many times Peeka has been downloaded from the releases.
+# GitHub only keeps a running total, so each row also says how many were new since the day before.
+# The numbers go to downloads.csv on the "stats" branch, so the website isn't rebuilt every day.
+name: daily download count
+
+on:
+  schedule:
+    - cron: "30 18 * * *"   # 18:30 UTC, around midnight in India
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the totals and save today's row
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          dmg=$(gh api "repos/$REPO/releases" --paginate --jq '[.[].assets[] | select(.name | endswith(".dmg")) | .download_count] | add // 0' | awk '{s+=$1} END {print s+0}')
+          all=$(gh api "repos/$REPO/releases" --paginate --jq '[.[].assets[].download_count] | add // 0' | awk '{s+=$1} END {print s+0}')
+
+          git init -q stats && cd stats
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          if git fetch -q --depth=1 origin stats; then git checkout -q -b stats FETCH_HEAD; else git checkout -q --orphan stats; fi
+
+          [ -f downloads.csv ] || echo "date,dmg_total,all_total,new_today" > downloads.csv
+          prev=$(tail -n +2 downloads.csv | tail -1 | cut -d, -f3)
+          today=$(date -u +%F)
+          grep -q "^$today," downloads.csv && sed -i "/^$today,/d" downloads.csv && prev=$(tail -n +2 downloads.csv | tail -1 | cut -d, -f3)
+          echo "$today,$dmg,$all,$(( all - ${prev:-0} ))" >> downloads.csv
+          tail -3 downloads.csv
+
+          git add downloads.csv
+          git commit -q -m "downloads on $today: $all in total"
+          git push -q origin stats

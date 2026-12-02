@@ -349,3 +349,23 @@ if(!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersec
 const root=document.documentElement;
 document.getElementById('theme').addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':!matchMedia('(prefers-color-scheme: light)').matches;root.dataset.theme=dark?'light':'dark'});
 })();
+
+/* Visit counts with GoatCounter: no cookies, nothing stored on your device, no personal data.
+   Counts a visit, the first time someone tries the demo, and clicks on the download button. */
+(()=>{
+  const GC='https://peeka.goatcounter.com/count';
+  const local=/^(localhost|127\.|\[::1\]|$)/.test(location.hostname)||navigator.webdriver;
+  const send=(p,event)=>{
+    if(local)return;
+    const q=new URLSearchParams({p,t:event?p:document.title,rnd:Math.random().toString(36).slice(2,7)});
+    if(event)q.set('e','true');else if(document.referrer)q.set('r',document.referrer);
+    q.set('s',`${screen.width},${screen.height},${devicePixelRatio||1}`);
+    new Image().src=`${GC}?${q}`;
+  };
+  send(location.pathname);
+  let tried=false;
+  const tryIt=()=>{if(tried)return;tried=true;send('interacted',true)};
+  ['demo','stage','trailer'].forEach(id=>{const el=document.getElementById(id);
+    if(el)['pointerdown','keydown'].forEach(ev=>el.addEventListener(ev,tryIt,{passive:true}))});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href*="Peeka.dmg"]');if(a)send('download-dmg',true)});
+})();
