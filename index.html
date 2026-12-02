@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peeka</title>
+<meta name="description" content="A quiet teleprompter that lives in your MacBook notch. Free for Mac.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f1e7;--ink:#2b2620;--soft:#7a7064;--line:#d9cfbf;--card:#fffdf8;--tape:rgba(214,196,150,.55);--accent:#6b5bd2}
+@media (prefers-color-scheme:dark){:root{--paper:#1b1916;--ink:#ece5d8;--soft:#a39a8c;--line:#3a352e;--card:#24211d;--tape:rgba(140,125,90,.4);--accent:#a99cf5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 18px/1.65 Fraunces,Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main{max-width:680px;margin:0 auto;padding:0 20px 120px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--soft)}
+header{min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:22px}
+h1{font-weight:300;font-size:clamp(44px,9vw,76px);line-height:1;margin:0;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--accent)}
+h2{font-weight:500;font-size:24px;margin:0 0 6px}
+p{margin:0 0 12px}
+.eyes{display:flex;gap:10px}
+.eye{width:34px;height:42px;border-radius:50%;background:var(--card);border:1.5px solid var(--ink);position:relative}
+.eye i{position:absolute;width:13px;height:16px;border-radius:50%;background:var(--ink);left:10px;top:13px;transition:transform .25s ease-out}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;text-decoration:none;font:400 15px "JetBrains Mono",monospace;border:1.5px solid var(--ink);color:var(--ink);transition:transform .3s,background .3s}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-2px) rotate(-.6deg)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 26px 20px;margin:56px 0;box-shadow:0 1px 0 var(--line),0 12px 30px -22px rgba(0,0,0,.35);opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.card.in{opacity:1;transform:none}
+.card:nth-of-type(odd){rotate:-.5deg}.card:nth-of-type(even){rotate:.6deg}
+.card::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:22px;margin-left:-46px;background:var(--tape);rotate:-3deg}
+.notch{margin:10px auto 4px;width:250px;height:34px;background:#000;border-radius:0 0 16px 16px;display:flex;align-items:center;justify-content:center;color:#eee;font:13px "JetBrains Mono",monospace;overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 0 14px rgba(255,255,255,.35)}
+.notch span{white-space:nowrap;animation:roll 14s linear infinite}
+@keyframes roll{from{transform:translateX(60%)}to{transform:translateX(-160%)}}
+ul{padding-left:20px;margin:6px 0 0}li{margin:4px 0}
+details{border-top:1px dashed var(--line);padding:12px 0}details summary{cursor:pointer}
+footer{text-align:center;margin-top:80px}
+a{color:var(--accent)}
+#fly{position:fixed;left:0;top:0;width:34px;height:34px;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){#fly{display:none}.card{opacity:1;transform:none;transition:none}.notch span{animation:none}}
+</style>
+</head>
+<body>
+<svg id="fly" viewBox="-20 -20 40 40" aria-hidden="true">
+  <g id="wings" fill="#fbfaf4" stroke="#8a8478" stroke-width=".8">
+    <path d="M0 -2 C-6 -16 -18 -12 -15 -3 C-13 2 -5 1 0 0Z"/><path d="M0 -2 C6 -16 18 -12 15 -3 C13 2 5 1 0 0Z"/>
+    <path d="M0 0 C-5 2 -13 6 -9 11 C-6 13 -2 6 0 2Z"/><path d="M0 0 C5 2 13 6 9 11 C6 13 2 6 0 2Z"/>
+    <circle cx="-10" cy="-8" r="1.6" fill="#3a3630" stroke="none"/><circle cx="10" cy="-8" r="1.6" fill="#3a3630" stroke="none"/>
+  </g>
+  <rect x="-1" y="-6" width="2" height="14" rx="1" fill="#3a3630"/>
+</svg>
+<main>
+<header>
+  <div class="eyes" aria-hidden="true"><div class="eye"><i></i></div><div class="eye"><i></i></div></div>
+  <h1>a little prompter<br>that <em>peeks</em> from<br>your notch.</h1>
+  <p>Peeka sits in your MacBook's notch and quietly holds your words: scripts, interview notes, the thing you forgot to say. Hover to peek. Nobody on the call can see it.</p>
+  <div class="buttons">
+    <a class="btn primary" href="https://github.com/Darshcmd/peeka-site/releases/latest/download/Peeka.zip">↓ Download for Mac — free</a>
+    <a class="btn" href="https://buymeacoffee.com/darshsoni" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+  </div>
+  <span class="mono">v1.1 · macOS 14+ · Apple silicon & Intel</span>
+</header>
+
+<section class="card"><span class="mono">01 · teleprompter</span>
+  <h2>Your script, right under the camera.</h2>
+  <div class="notch"><span>…and that's why I loved building it, so — thank you for having me today…</span></div>
+  <p>Read while you look people in the eye. Scroll at a fixed speed, match your speaking pace, or let it follow your words as you say them.</p>
+</section>
+
+<section class="card"><span class="mono">02 · interview mode</span>
+  <h2>Prep notes, nothing more.</h2>
+  <p>Keep your stories and points tucked under the camera. Interview Mode turns off every listening feature: it never hears the interviewer and never writes answers for you. Just your own prep, close by.</p>
+</section>
+
+<section class="card"><span class="mono">03 · say "peeka"</span>
+  <h2>A soft helper for meetings.</h2>
+  <ul><li>“Peeka, take notes” · captions · translate</li><li>keyword highlights, recaps, timers, bookmarks</li><li>practice interviews with gentle feedback</li></ul>
+</section>
+
+<section class="card"><span class="mono">04 · privacy</span>
+  <h2>Stays on your Mac.</h2>
+  <p>Speech recognition runs on-device. Peeka's windows are hidden from most screen shares and recordings. AI features are optional and use your own key (Gemini, Claude or any OpenAI-compatible model), stored in your Keychain.</p>
+</section>
+
+<section class="card"><span class="mono">05 · installing</span>
+  <h2>First open.</h2>
+  <p>Peeka isn't notarized yet, so macOS will be careful the first time:</p>
+  <ul><li>Unzip and drag <b>Peeka</b> into Applications.</li><li>Right-click it → <b>Open</b> → <b>Open</b>.</li><li>Or in Terminal: <span class="mono">xattr -cr /Applications/Peeka.app</span></li></ul>
+</section>
+
+<section class="card"><span class="mono">06 · questions</span>
+  <details><summary>Is it really free?</summary><p>Yes, for now. If it helps you, a coffee keeps it going.</p></details>
+  <details><summary>Does it need a notch?</summary><p>It's made for notched MacBooks, and still shows a small pill at the top of other screens.</p></details>
+  <details><summary>Windows or Linux?</summary><p>On the list. Homebrew too.</p></details>
+</section>
+
+<footer>
+  <div class="buttons" style="justify-content:center"><a class="btn" href="https://buymeacoffee.com/darshsoni" target="_blank" rel="noopener">☕ Buy me a coffee</a></div>
+  <p class="mono" style="margin-top:22px">made slowly by darsh · 2026</p>
+</footer>
+</main>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+const pupils=document.querySelectorAll('.eye i');
+addEventListener('pointermove',e=>pupils.forEach(p=>{const r=p.parentNode.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,m=Math.min(7,d/30);p.style.transform=`translate(${dx/d*m}px,${dy/d*m}px)`}));
+// a cabbage white drifting on slow noise
+const fly=document.getElementById('fly'),wings=document.getElementById('wings');
+let x=innerWidth*.8,y=innerHeight*.3,a=0,t=0;
+(function step(){t+=.016;a+=Math.sin(t*.7)*.03+Math.sin(t*1.9)*.02;
+const vx=Math.cos(a)*1.1,vy=Math.sin(a)*1.1+Math.sin(t*6)*.5;x+=vx;y+=vy;
+if(x<40||x>innerWidth-40||y<40||y>innerHeight-40)a+=.06;
+x=Math.max(10,Math.min(innerWidth-10,x));y=Math.max(10,Math.min(innerHeight-10,y));
+wings.setAttribute('transform',`scale(${.35+.65*Math.abs(Math.cos(t*9))},1)`);
+fly.style.transform=`translate(${x-17}px,${y-17}px) rotate(${a*57.3+90}deg)`;requestAnimationFrame(step)})();
+</script>
+</body>
+</html>
