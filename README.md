@@ -1,4 +1,4 @@
-<a href="https://darshcmd.github.io/peeka-site">
+<a href="https://usepeeka.pages.dev">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="readme/header-night.webp">
     <source media="(prefers-color-scheme: light)" srcset="readme/header-day.webp">
@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/Darshcmd/peeka-site/releases/latest/download/Peeka.dmg"><b>download for mac</b></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://darshcmd.github.io/peeka-site">website</a>
+  <a href="https://usepeeka.pages.dev">website</a>
   &nbsp;&nbsp;&nbsp;
   <a href="#install">install guide</a>
   &nbsp;&nbsp;&nbsp;
