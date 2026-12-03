@@ -137,7 +137,6 @@ html,body{width:1280px;height:720px;overflow:hidden;background:#0d1f2c}
     <svg width="120" height="120" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="t"><rect x="4" y="4" width="92" height="92" rx="24"/></clipPath></defs><rect x="4" y="4" width="92" height="92" rx="24" fill="#fff"/><g clip-path="url(#t)"><path d="M28 0h44v18a12 12 0 0 1-12 12h-20a12 12 0 0 1-12-12z" fill="#111"/><circle cx="42" cy="17" r="6.5" fill="#fff"/><circle cx="58" cy="17" r="6.5" fill="#fff"/><circle id="ep1" cx="43" cy="19" r="3.2" fill="#111"/><circle id="ep2" cx="59" cy="19" r="3.2" fill="#111"/><path d="M28 52H72M28 64H62M28 76H68" stroke="#111" stroke-width="5" stroke-linecap="round"/></g><rect x="5.5" y="5.5" width="89" height="89" rx="22.5" fill="none" stroke="#111" stroke-width="3"/></svg>
     <div class="word" style="margin-top:20px">p<span class="e">e<i id="w1"></i></span><span class="e">e<i id="w2"></i></span>ka</div>
     <p>a teleprompter in your notch. free for mac.</p>
-    <span class="btn">usepeeka.pages.dev</span>
   </div>
 </div>
 <script>
@@ -149,10 +148,10 @@ const win=(t,a,b,f=.5)=>Math.min(ease(ramp(t,a,a+f)),1-ease(ramp(t,b-f,b))); // 
 const lerp=(a,b,x)=>a+(b-a)*x;
 const DUR=34;
 
-const Q='so, what was the hardest call you made on your last project?';
-const A='probably the name. people kept confusing it with another app, so i tested three options with ten users, picked the clearest one and shipped it the same day.';
-const TALK='three launches this quarter, and one hard lesson. let’s start with the checkout redesign, because it changed how we plan everything after it. conversion went up eleven percent in two weeks.';
-const NOTES=[['launch moves to ','friday'],['maya owns the ','release checklist'],['next sync on ','tuesday']];
+let Q='so, what was the hardest call you made on your last project?';
+let A='probably the name. people kept confusing it with another app, so i tested three options with ten users, picked the clearest one and shipped it the same day.';
+let TALK='three launches this quarter, and one hard lesson. let’s start with the checkout redesign, because it changed how we plan everything after it. conversion went up eleven percent in two weeks.';
+let NOTES=[['launch moves to ','friday'],['maya owns the ','release checklist'],['next sync on ','tuesday']];
 for(let i=0;i<34;i++)$('wave').insertAdjacentHTML('beforeend','<i></i>');
 
 function words(text,shown,said,hl){return text.split(' ').slice(0,shown).map((w,i)=>`<span class="w${i<said?' said':''}">${hl&&hl.includes(w.replace(/[.,]/g,''))?`<span class="hl">${w}</span>`:w}</span>`).join(' ')}
@@ -219,9 +218,30 @@ function seek(t){
   $('f1').style.transform=`translate(${lerp(1180,120,f1)}px,${300-180*Math.sin(f1*Math.PI)+Math.sin(t*6)*6}px) rotate(${-20+Math.sin(t*5)*8}deg) scaleX(${.55+.45*Math.abs(Math.cos(t*14))})`;
   $('f2').style.transform=`translate(${lerp(-80,1100,f2)}px,${560-260*f2+Math.sin(t*5)*8}px) rotate(${14+Math.sin(t*4)*8}deg) scaleX(${.55+.45*Math.abs(Math.cos(t*12))})`;
   caption(t);
+  // eyes follow the nearest visible butterfly
+  const fl=[['f1',+$('f1').style.opacity],['f2',+$('f2').style.opacity]].filter(f=>f[1]>.05);
+  if(fl.length){const c=el=>{const r=$(el).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+    const aim=(from,kx,ky)=>{let best=null;for(const [id] of fl){const p=c(id),d=Math.hypot(p[0]-from[0],p[1]-from[1]);if(!best||d<best[2])best=[p[0]-from[0],p[1]-from[1],d]}
+      const d=best[2]||1,k=Math.min(1,d/140);return[best[0]/d*k*kx,best[1]/d*k*ky]};
+    if(t<5){const [x,y]=aim(c('eyes'),3,3.2);$('eyes').querySelectorAll('i').forEach(p=>p.style.translate=`${x}px ${y}px`)}
+    if(t>30){['w1','w2'].forEach(id=>{const [x,y]=aim(c(id),7,2.6);$(id).style.transform=`translate(${x}px,${y}px)`});
+      ['ep1','ep2'].forEach(id=>{const [x,y]=aim(c(id),2,1.6);$(id).setAttribute('transform',`translate(${x} ${y})`)})}}
 }
 window.seek=seek;window.DUR=DUR;
 const q=new URLSearchParams(location.search);
+const CUTS={interview:[4.6,12.1],talk:[15.5,21.1],meet:[21.2,26.7],study:[26.6,30.2]};
+const cut=q.get('cut');
+if(cut){
+  Q='tell me about a time you disagreed with your team.';
+  A='we wanted to cut the onboarding tour. i thought it helped new people, so we tested both for a week. the data backed it up, and we kept a shorter tour.';
+  TALK='hi, today i’ll show you how i plan a whole week in ten minutes. first i write down the three things that matter, then i block time for them before anything else.';
+  NOTES=[['demo moves to ','thursday'],['sam sends the ','pricing draft'],['alex books ','the user calls']];
+  $('slide').innerHTML='<small><span style="color:#c0392b">●</span> rec 00:42</small><h4>how i plan a week<br>in ten minutes.</h4><p>episode 12</p>';
+  $('q').lastChild.textContent='why do you want to work here?';
+  $('a1').textContent='152 words a minute, a bit fast';$('a2').textContent='“um” three times';$('a3').textContent='end on one clear reason.';
+  $('capt').style.display='none';
+  const [a,b]=CUTS[cut];const inner=seek;window.seek=x=>inner(a+x);window.DUR=b-a;
+}
 if(q.has('play')){const s=performance.now();(function f(){seek(((performance.now()-s)/1000)%DUR);requestAnimationFrame(f)})()}
-else seek(+q.get('t')||0);
+else window.seek(+q.get('t')||0);
 </script>

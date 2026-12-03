@@ -290,25 +290,19 @@ if(!reduce)setTimeout(()=>{open(true);glow(1100);closeSoon(3200)},2400);
 
 /* ---------- trailers ---------- */
 const T={
- interview:{h:'interview mode',p:'peeka hears the question, writes a reply in your words and scrolls it at the pace you speak. start it from meet, zoom, teams or any call app.',k:'⌃⌥⌘ i starts and ends interview mode',
-  q:'what was the hardest decision you made on that project?'.split(' '),a:'probably the name. i tested three options with ten users, picked the clearest, and shipped it the same day.'.split(' '),
-  draw(r,i){const ph=i%40,qn=Math.min(this.q.length,ph),an=Math.max(0,ph-this.q.length-2)*2;r.innerHTML=`<div class="prep"><em>they</em><span>${this.q.slice(0,qn).join(' ')}</span><em>you</em><span>${this.a.map((w,j)=>`<span style="opacity:${j<an?1:0};color:${j<an-6?'rgb(255 255 255 / .35)':'#f4f1ea'}">${w}</span>`).join(' ')}</span></div>`}},
- talk:{h:'teleprompter',p:'pick a fixed speed, let it match your pace, or let it follow the exact words you say. pause, and it waits for you.',k:'⌃⌥⌘ p starts or pauses',
-  words:'thanks everyone for coming. today i want to show you something small that changed how i give talks.'.split(' '),
-  draw(r,i){const w=this.words,n=i%(w.length+6);r.innerHTML=`<div style="text-align:left">${w.map((x,j)=>`<span style="color:${j<n?'rgb(255 255 255 / .35)':'#f4f1ea'}">${x}</span>`).join(' ')}</div>`}},
- meet:{h:'meetings',p:'say “peeka” and what you need: notes, captions, a translation, a recap or a timer. it glows once so you know it heard you.',k:'⌃⌥⌘ k talks to peeka',
-  draw(r,i){const ph=i%12;r.innerHTML=ph<4?`<div>“peeka, take notes.”</div>`:`<div class="prep"><em>notes</em><span>launch moves to <b style="background:rgb(246 227 160 / .25);font-weight:500">friday</b></span><em></em><span>maya owns the release checklist</span></div>`;
-   document.getElementById('tnotch').classList.toggle('glow',ph===4);const c=document.getElementById('tcap');c.hidden=ph<5;c.textContent='so let’s move the launch to friday, maya can own the checklist.'}},
- study:{h:'practice',p:'a mock interviewer asks, you answer out loud, and you get notes on pace, filler words and structure.',k:'open practice from the menu bar',
-  draw(r,i){const s=i%10;r.innerHTML=`<div class="prep"><em>asked</em><span>tell me about a hard tradeoff.</span><em>pace</em><span>${140+s} words a minute, a little fast</span><em>fillers</em><span>“like”, ${Math.min(3,s>>1)} times</span><em>tip</em><span>lead with the decision, then why.</span></div>`}},
+ interview:{h:'interview mode',p:'peeka hears the question, writes a reply in your words and scrolls it at the pace you speak. start it from meet, zoom, teams or any call app.',k:'⌃⌥⌘ i starts and ends interview mode'},
+ talk:{h:'teleprompter',p:'pick a fixed speed, let it match your pace, or let it follow the exact words you say. pause, and it waits for you.',k:'⌃⌥⌘ p starts or pauses'},
+ meet:{h:'meetings',p:'say “peeka” and what you need: notes, captions, a translation, a recap or a timer. it glows once so you know it heard you.',k:'⌃⌥⌘ k talks to peeka'},
+ study:{h:'practice',p:'a mock interviewer asks, you answer out loud, and you get notes on pace, filler words and structure.',k:'open practice from the menu bar'},
 };
-let cur='interview',fr=0;const tre=document.getElementById('treel');
-function show(k){cur=k;fr=0;const t=T[k];document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));
+const wv=document.getElementById('wayv'),LBL={interview:'an interview',talk:'a recorded video',meet:'a meeting',study:'a practice round'};let wOn=false;
+function show(k){const t=T[k];document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));
   document.getElementById('th').textContent=t.h;document.getElementById('tp').textContent=t.p;document.getElementById('tk').textContent=t.k;
-  document.getElementById('tcap').hidden=true;document.getElementById('tnotch').classList.remove('glow');t.draw(tre,0)}
+  wv.poster=`film/${k}-poster.webp`;wv.setAttribute('aria-label','peeka in '+LBL[k]);
+  wv.innerHTML=`<source src="film/${k}.webm" type="video/webm"><source src="film/${k}.mp4" type="video/mp4">`;wv.load();if(wOn&&!reduce)wv.play().catch(()=>{})}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
 show('interview');
-if(!reduce)setInterval(()=>{fr++;T[cur].draw(tre,fr)},360);
+new IntersectionObserver(([e])=>{wOn=e.isIntersecting;if(wOn&&!reduce)wv.play().catch(()=>{});else wv.pause()},{threshold:.4}).observe(wv);
 
 /* ---------- trailer: a muted video that plays only while it is on screen ---------- */
 (()=>{
