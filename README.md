@@ -60,7 +60,7 @@ pick Google Meet, Zoom, Teams, Webex, Slack or FaceTime, or paste your invite li
     <td width="50%" valign="top">
       <img alt="practice: a question card and notes on pace and filler words" src="readme/anim-study.webp" width="100%">
       <h3>for practice.</h3>
-      a mock interviewer asks, you answer out loud, and you get notes on pace, filler words and structure.
+      a mock interviewer asks and you answer out loud, or read a passage from the notch while it follows your voice. either way you get notes on your pace, filler words and structure.
     </td>
     <td width="50%" valign="top"></td>
   </tr>

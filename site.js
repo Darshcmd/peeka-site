@@ -293,7 +293,7 @@ const T={
  interview:{h:'interview mode',p:'peeka hears the question, writes a reply in your words and scrolls it at the pace you speak. start it from meet, zoom, teams or any call app.',k:'⌃⌥⌘ i starts and ends interview mode'},
  talk:{h:'teleprompter',p:'pick a fixed speed, let it match your pace, or let it follow the exact words you say. pause, and it waits for you.',k:'⌃⌥⌘ p starts or pauses'},
  meet:{h:'meetings',p:'say “peeka” and what you need: notes, captions, a translation, a recap or a timer. it glows once so you know it heard you.',k:'⌃⌥⌘ k talks to peeka'},
- study:{h:'practice',p:'a mock interviewer asks, you answer out loud, and you get notes on pace, filler words and structure.',k:'open practice from the menu bar'},
+ study:{h:'practice',p:'a mock interviewer asks and you answer out loud, or read a passage from the notch while it follows your voice. either way you get notes on your pace.',k:'open practice from the menu bar'},
 };
 const wv=document.getElementById('wayv'),LBL={interview:'an interview',talk:'a recorded video',meet:'a meeting',study:'a practice round'};let wOn=false;
 function show(k){const t=T[k];document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));
