@@ -20,11 +20,11 @@
 
 <br>
 
-Peeka sits in your MacBook's notch and quietly holds your words: scripts, interview replies, the thing you forgot to say. Hover to peek. It stays right next to the camera, so you can read while you look at the person you're talking to. Nobody on the call can see it.
+Peeka is a teleprompter in your MacBook's notch. Hover over the notch to see your script or interview replies. It sits next to the camera and doesn't show up on screen share.
 
 <br>
 
-## the answer, as they ask.
+## interview mode
 
 <img alt="Interview mode: the notch shows the interviewer's question and your reply, scrolling at your pace above a Google Meet call" src="readme/demo-interview.webp" width="100%">
 
@@ -37,7 +37,7 @@ Pick Google Meet, Zoom, Teams, Webex, Slack or FaceTime, or paste your invite li
 
 <br>
 
-## made for the moment you speak.
+## other ways to use it
 
 <table>
   <tr>
@@ -58,13 +58,13 @@ There's also **practice**: a mock interviewer that asks you questions and gives 
 
 <br>
 
-## little things it gets right.
+## details
 
 - **Hidden from screen share.** Peeka's windows are marked private, so Zoom, Meet, Teams and most recorders leave them out.
 - **Your voice stays on your Mac.** Speech is turned into text on-device by default.
 - **Bring your own model.** Use Gemini, Claude, OpenAI or any OpenAI-compatible endpoint, including models running on your own Mac. Keys live in the macOS Keychain.
 - **Lives in your menu bar and notch.** On Macs without a notch it shows a small pill at the top of the screen.
-- **A butterfly shows you around.** The first time you open Peeka, a short tour flies from one control to the next.
+- **First-launch tour.** The first time you open Peeka, a short tour points out each control.
 
 <br>
 
@@ -79,7 +79,7 @@ Peeka installs like any Mac app. It takes about a minute, and you only do step 3
 
 <br>
 
-## questions people ask.
+## questions
 
 <details>
 <summary><b>Can people on the call see it?</b></summary>
@@ -96,7 +96,7 @@ Only text: the question it heard and your background. It goes to the model you c
 <details>
 <summary><b>Is it free?</b></summary>
 <br>
-Yes, while it's in beta. If it helps you, <a href="https://buymeacoffee.com/darshsoni">a coffee</a> keeps it going.
+Yes, while it's in beta. You can <a href="https://buymeacoffee.com/darshsoni">buy me a coffee</a> if you want to support it.
 </details>
 
 <details>
@@ -113,7 +113,7 @@ Peeka isn't notarized by Apple yet, so the first time you open it macOS asks you
 
 <br>
 
-## little by little.
+## changelog
 
 | | |
 |---|---|
@@ -121,7 +121,7 @@ Peeka isn't notarized by Apple yet, so the first time you open it macOS asks you
 | 26.xi.2026 | a new name, and a pair of eyes. |
 | 27.xi.2026 | “peeka, take notes.” |
 | 29.xi.2026 | interview mode and practice rounds. |
-| 30.xi.2026 | a butterfly shows you around. |
+| 30.xi.2026 | a first-launch tour. |
 | 2.xii.2026 | peeka 1.1, free to download. |
 | 3.xii.2026 | peeka 1.2: live interview replies and a proper installer. |
 
@@ -140,5 +140,5 @@ The README images are made from the website itself; [`readme/`](readme) has the 
 <p align="center">
   <img src="assets/icon.png" width="64" alt="">
   <br>
-  <sub>made slowly by darsh. if peeka helps you look up, <a href="https://buymeacoffee.com/darshsoni">buy me a coffee</a>.</sub>
+  <sub>made by darsh. <a href="https://buymeacoffee.com/darshsoni">buy me a coffee</a>.</sub>
 </p>
