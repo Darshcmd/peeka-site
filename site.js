@@ -30,7 +30,10 @@ addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;
   const mv=(el,m)=>{const r=el.getBoundingClientRect(),dx=px-(r.left+r.width/2),dy=py-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(m,d/60);return [dx/d*k,dy/d*k]};
   pups.forEach(p=>{const [x,y]=mv(p,2.4);p.setAttribute('transform',`translate(${x} ${y})`)});
   nEyes.forEach(p=>{const [x,y]=mv(p,1.6);p.style.transform=`translate(${x}px,${y}px)`});
-  wEyes.forEach(p=>{const [x,y]=mv(p,6);p.style.transform=`translate(${x}px,${y}px)`});
+  /* the big wordmark: measure from the letter (not the moving pupil) and stay inside the e's eye */
+  wEyes.forEach(p=>{const e=p.parentElement,r=e.getBoundingClientRect(),F=parseFloat(getComputedStyle(e).fontSize),
+    cx=r.left+r.width*.61,cy=r.top+r.height*.525,dx=px-cx,dy=py-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/160);
+    p.style.transform=`translate(${(dx/d*k*F*.05).toFixed(2)}px,${(dy/d*k*F*.016).toFixed(2)}px)`});
 },{passive:true});
 
 /* ---------- hero parallax: scroll sinks near layers, the pointer tilts them ---------- */
