@@ -64,7 +64,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.02em;text-wrap:balance;margin:0}
 h2{font-size:clamp(32px,4.6vw,44px);line-height:1.06}
 h3{font-size:21px;line-height:1.25}
 p{margin:0}
-section.s{padding-block:120px 0}
+section.s{padding-block:96px 0}
 
 /* torn paper: clip-path set by script */
 .torn{clip-path:var(--tear,none)}
@@ -257,11 +257,11 @@ section.s{padding-block:120px 0}
 :root[data-theme="dark"] .bf-stage{filter:brightness(.9)}
 
 /* ================= statement (two-tone) ================= */
-.statement{font-size:clamp(26px,3.4vw,34px);line-height:1.3;letter-spacing:-.015em;color:var(--ink-dim);max-width:30em}
+.statement{font-size:clamp(26px,3.4vw,34px);line-height:1.22;letter-spacing:-.015em;color:var(--ink-dim);max-width:30em}
 .statement b{font-weight:500;color:var(--ink)}
 
 /* ================= section head: title left, words right ================= */
-.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}
 .head p{color:var(--ink-soft);font-size:19px}
 
 /* ================= trailers ================= */
@@ -522,7 +522,6 @@ footer.site{margin-top:70px}
   <div class="layer stars two" data-depth="0.04"></div>
   <div class="layer halo" data-depth="0.06" data-tilt="5"></div>
   <div class="layer scrim"></div>
-  <div class="layer walkers" data-depth="0.22" data-tilt="12"><img decoding="async" src="art/walkers.webp" alt=""></div>
   <div class="layer branches" data-depth="0.34" data-tilt="18"><img decoding="async" src="art/branches.webp" alt=""></div>
 
   <nav class="bar" aria-label="main">
@@ -545,34 +544,34 @@ footer.site{margin-top:70px}
 
   <div class="mac" id="demo">
     <div class="lid" data-perch="0.06,0"><div class="screen">
-      <div class="menubar"><div><span></span><span>Peeka</span><span>File</span><span>Edit</span><span>View</span></div><div><span>Wed 2 Dec 9:41</span></div></div>
+      <div class="menubar"><div><span></span><span>peeka</span><span>file</span><span>edit</span><span>view</span></div><div><span>Wed 2 Dec 9:41</span></div></div>
       <div class="notch" id="notch" tabindex="0" role="button" aria-label="peek at the script">
         <div class="eyes"><b></b><b></b></div>
         <div class="reel"><div id="reel"></div></div>
       </div>
       <div class="app" id="app" role="region" aria-label="try peeka">
-        <div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>Peeka</span></div>
+        <div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>peeka</span></div>
         <div class="app-body">
           <div class="side" role="tablist" aria-label="peeka modes">
-            <button role="tab" aria-selected="true" data-m="interview">Interview</button>
-            <button role="tab" aria-selected="false" data-m="script">Prompter</button>
-            <button role="tab" aria-selected="false" data-m="meet">Meeting</button>
-            <button role="tab" aria-selected="false" data-m="practice">Practice</button>
+            <button role="tab" aria-selected="true" data-m="interview">interview</button>
+            <button role="tab" aria-selected="false" data-m="script">prompter</button>
+            <button role="tab" aria-selected="false" data-m="meet">meeting</button>
+            <button role="tab" aria-selected="false" data-m="practice">practice</button>
           </div>
           <div class="pane" data-p="script" hidden>
             <label class="sr" for="script">your script</label>
-            <textarea id="script" spellcheck="false">Hi, I’m Darsh. Thanks for having me.
-I build small tools that help people speak with confidence.
-The last one lives in my MacBook’s notch,
+            <textarea id="script" spellcheck="false">hi, i’m darsh. thanks for having me.
+i build small tools that help people speak with confidence.
+the last one lives in my macbook’s notch,
 and nobody on this call can see it.</textarea>
             <div class="row">
-              <button class="play" id="play">Play</button>
-              <div class="seg" role="group" aria-label="how it scrolls"><button aria-pressed="true" data-scroll="steady">Steady</button><button aria-pressed="false" data-scroll="voice">Follow words</button></div>
-              <label class="spd">Speed <input type="range" id="speed" min="0.5" max="2" step="0.1" value="1"></label>
+              <button class="play" id="play">play</button>
+              <div class="seg" role="group" aria-label="how it scrolls"><button aria-pressed="true" data-scroll="steady">steady</button><button aria-pressed="false" data-scroll="voice">follow words</button></div>
+              <label class="spd">speed <input type="range" id="speed" min="0.5" max="2" step="0.1" value="1"></label>
             </div>
           </div>
           <div class="pane" data-p="interview">
-            <p>Pick where your interview is. Peeka opens it, sits on top, hears each question and writes your reply.</p>
+            <p>pick where your interview is. peeka opens it, sits on top, hears each question and writes your reply.</p>
             <div class="launch">
               <button data-app="Google Meet" data-i="M" style="--c:#1e8e3e">Google Meet</button>
               <button data-app="Zoom" data-i="Z" style="--c:#2d8cff">Zoom</button>
@@ -583,7 +582,7 @@ and nobody on this call can see it.</textarea>
             </div>
           </div>
           <div class="pane" data-p="meet" hidden>
-            <p id="meetHint">Say “peeka” and what you need. Tap one to hear it.</p>
+            <p id="meetHint">say “peeka” and what you need. tap one to hear it.</p>
             <div class="chips">
               <button data-cmd="notes">“peeka, take notes.”</button>
               <button data-cmd="captions">“peeka, captions.”</button>
@@ -592,20 +591,20 @@ and nobody on this call can see it.</textarea>
             </div>
           </div>
           <div class="pane" data-p="practice" hidden>
-            <p id="pq">Tell me about a hard tradeoff you made.</p>
+            <p id="pq">tell me about a hard tradeoff you made.</p>
             <label class="sr" for="answer">your answer</label>
-            <textarea class="box" id="answer" placeholder="Type your answer the way you’d say it out loud."></textarea>
-            <div class="row"><button class="play" id="grade">Get notes</button><button class="ghost" id="nextq">Another question</button></div>
+            <textarea class="box" id="answer" placeholder="type your answer the way you’d say it out loud."></textarea>
+            <div class="row"><button class="play" id="grade">get notes</button><button class="ghost" id="nextq">another question</button></div>
           </div>
         </div>
       </div>
       <div class="callwin" id="callwin" hidden>
         <div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span id="cwTitle">Google Meet</span>
-          <div class="spd pace auto" id="pace"><i class="pdot" aria-hidden="true"></i><span id="paceLbl">listening for your pace</span><input type="range" id="ivPace" min="0.5" max="2" step="0.01" value="1" aria-label="reply speed"><button id="paceAuto" hidden>Auto</button></div></div>
+          <div class="spd pace auto" id="pace"><i class="pdot" aria-hidden="true"></i><span id="paceLbl">listening for your pace</span><input type="range" id="ivPace" min="0.5" max="2" step="0.01" value="1" aria-label="reply speed"><button id="paceAuto" hidden>auto</button></div></div>
         <div class="cw-body">
           <div class="person p1"><i></i><b></b></div>
           <div class="cw-self"><div class="person p2"><i></i><b></b></div></div>
-          <div class="cw-ctrls"><i></i><i></i><button class="cw-end" id="ivEnd">End interview</button></div>
+          <div class="cw-ctrls"><i></i><i></i><button class="cw-end" id="ivEnd">end interview</button></div>
         </div>
       </div>
       <div class="hint"><span id="hintT">pick a call app, then watch the notch</span><svg viewBox="0 0 60 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M50 42 C40 30 30 14 12 8"/><path d="M12 8 l10 -2 M12 8 l4 9"/></svg></div>
@@ -747,24 +746,6 @@ and nobody on this call can see it.</textarea>
   <img loading="lazy" decoding="async" class="specimen" src="art/green-veined.webp" alt="" style="width:74px;left:-22px;bottom:-40px;rotate:-18deg">
 </section>
 
-<!-- ================= TIMELINE ================= -->
-<section class="s">
-  <div class="head">
-    <h2>changelog.</h2>
-    <p>every update so far.</p>
-  </div>
-  <div class="strip torn"><ol>
-    <li><time>24.xi.2026</time>a prompter that lives in the notch.</li>
-    <li><time>26.xi.2026</time>a new name, and a pair of eyes.</li>
-    <li><time>27.xi.2026</time>“peeka, take notes.”</li>
-    <li><time>29.xi.2026</time>interview mode and practice rounds.</li>
-    <li><time>30.xi.2026</time>a first-launch tour.</li>
-    <li><time>2.xii.2026</time>peeka 1.1, free to download.</li>
-    <li><time>3.xii.2026</time>peeka 1.2: live interview replies and a proper installer.</li>
-  </ol></div>
-  <a class="link" href="https://github.com/Darshcmd/peeka-site/releases">read the changelog</a>
-</section>
-
 <!-- ================= INSTALL ================= -->
 <section class="s" id="install">
   <div class="head">
@@ -772,7 +753,7 @@ and nobody on this call can see it.</textarea>
     <p>about a minute, start to finish. you only do the third step once.</p>
   </div>
   <ol class="steps">
-    <li><b>1</b><h3>download peeka</h3><p>get <code>Peeka.dmg</code> from the button below. it’s free and about 2&nbsp;MB.</p></li>
+    <li><b>1</b><h3>download peeka</h3><p>get <code>Peeka.dmg</code> from the button below. it’s free and about 2&nbsp;mb.</p></li>
     <li><b>2</b><h3>drag it into Applications</h3><p>open the file you downloaded. a window shows peeka and your Applications folder; drag one onto the other, then eject the disk.</p></li>
     <li><b>3</b><h3>open it the first time</h3><p>open peeka from Applications. if macOS says it can’t check the app, go to <code>System Settings › Privacy &amp; Security</code>, scroll down and click <em>Open Anyway</em>.</p></li>
     <li><b>4</b><h3>say yes, then hover the notch</h3><p>allow the microphone and speech recognition when asked; interview mode also asks to hear your call’s audio. peeka lives in your menu bar and your notch. a short tour shows you the controls.</p></li>
@@ -797,7 +778,7 @@ and nobody on this call can see it.</textarea>
   <div class="maker">
     <div class="polaroid"><img loading="lazy" decoding="async" class="tape" src="art/tape-cream.webp" alt=""><div><img class="me" src="assets/darsh.webp" width="640" height="640" loading="lazy" decoding="async" alt="darsh"></div><span>darsh</span></div>
     <div style="flex:1;min-width:240px">
-      <p style="color:var(--ink-soft)">hi, i’m darsh. i made peeka because i kept looking down at my notes in interviews.</p>
+      <p style="color:var(--ink-soft)">hi, i’m darsh. i’m a student, and i built peeka because i wanted my notes close to the camera when i present or talk on calls, so i can keep looking at people instead of down at a page. it’s free, and i’m still improving it.</p>
       <div class="cta" style="justify-content:flex-start;margin-top:22px"><a class="btn torn" href="https://buymeacoffee.com/darshsoni" target="_blank" rel="noopener">buy me a coffee</a><a class="quiet" href="https://github.com/Darshcmd" target="_blank" rel="noopener">github</a></div>
     </div>
   </div>
@@ -814,8 +795,8 @@ and nobody on this call can see it.</textarea>
       <div class="ways">
         <a class="way" href="https://buymeacoffee.com/darshsoni" target="_blank" rel="noopener"><b>buy me a coffee</b><small>cards, apple pay or google pay, from anywhere.</small></a>
         <div class="way upi" hidden>
-          <img loading="lazy" decoding="async" alt="UPI QR code for paying darsh" width="124" height="124">
-          <div><b>pay by UPI</b><small>scan with any UPI app, in India.</small><code></code><a class="quiet open" href="#">open my UPI app</a></div>
+          <img loading="lazy" decoding="async" alt="upi qr code for paying darsh" width="124" height="124">
+          <div><b>pay by upi</b><small>scan with any upi app, in india.</small><code></code><a class="quiet open" href="#">open my upi app</a></div>
         </div>
       </div>
     </div>
@@ -828,7 +809,7 @@ and nobody on this call can see it.</textarea>
   <div class="layer scrim"></div>
   <h2>download peeka for mac.</h2>
   <div class="cta"><a class="btn torn" href="https://github.com/Darshcmd/peeka-site/releases/latest/download/Peeka.dmg"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10"/></svg>download for mac</a></div>
-  <p class="soon">for macOS 14 and later, Apple silicon and Intel. <a href="#install">how to install</a><br>windows and linux coming soon</p>
+  <p class="soon">for macOS 14 and later, apple silicon and intel. <a href="#install">how to install</a><br>windows and linux coming soon</p>
 </section>
 
 <div class="wrap">
@@ -851,4 +832,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 </footer>
 </div>
 
-<script src="site.js?v=4ecfbda2"></script>
+<script src="site.js?v=66d917b4"></script>
