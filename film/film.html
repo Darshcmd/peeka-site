@@ -1,0 +1,227 @@
+<!doctype html>
+<!-- The "watch it work" film. Every frame is drawn from one number: seek(t) in seconds.
+     film/render.swift steps t at 30 fps and saves frames; ffmpeg turns them into film.mp4 / film.webm.
+     Open it in a browser to scrub: ?t=12 jumps to 12s, ?play plays it live. -->
+<html lang="en">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Geist+Mono:wght@400;500&family=Caveat:wght@500&display=swap">
+<style>
+:root{--ink:#f3ecda;--soft:#c9cbbd;--dim:#8c9184;--butter:#f3e3a8;--pencil:#f29a8c;--ring:#aab5f2;--serif:"EB Garamond",Georgia,serif;--mono:"Geist Mono",ui-monospace,monospace;--hand:"Caveat",cursive;--sys:-apple-system,"SF Pro Text",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#0d1f2c}
+.stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#0d1f2c;font-family:var(--serif);color:var(--ink)}
+.abs{position:absolute}
+.sea{inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 30%}
+.scrim{inset:0;background:radial-gradient(70% 60% at 50% 45%,rgb(6 14 22 / .15),rgb(6 14 22 / .62))}
+.branch{left:-60px;top:-70px;width:520px;transform:scaleX(-1);filter:drop-shadow(0 18px 18px rgb(0 0 0 / .35));-webkit-mask-image:linear-gradient(#000 75%,transparent 98%)}
+.fly{width:64px;filter:drop-shadow(5px 10px 6px rgb(0 0 0 / .35))}
+
+/* the laptop */
+.mac{left:50%;top:92px;width:760px;margin-left:-380px}
+.lid{position:relative;height:478px;background:#0b0b0c;border-radius:22px 22px 6px 6px;padding:14px 14px 0;box-shadow:0 0 0 1.5px #2a2b2e,0 40px 80px -30px rgb(0 0 0 / .9)}
+.scr{position:relative;height:100%;border-radius:10px 10px 0 0;overflow:hidden;background:#1d2a33}
+.base{height:16px;margin:0 -46px;background:linear-gradient(#cfd0d4,#8d8f95);border-radius:0 0 18px 18px;box-shadow:0 18px 30px -12px #000}
+.base:after{content:"";display:block;width:120px;height:6px;margin:0 auto;background:#77797f;border-radius:0 0 8px 8px}
+.wall{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.85}
+.menubar{left:0;right:0;top:0;height:24px;display:flex;align-items:center;gap:16px;padding:0 14px;font:500 11.5px var(--sys);color:#fff;background:rgb(0 0 0 / .22);backdrop-filter:blur(8px)}
+.menubar b{font-weight:700}.menubar .r{margin-left:auto}
+
+/* the notch, as in the app: black, with two eyes; it opens downward with your words */
+.notch{left:50%;top:0;translate:-50% 0;width:150px;height:30px;background:#000;border-radius:0 0 16px 16px;z-index:5;overflow:hidden;box-shadow:0 0 0 0 rgb(170 181 242 / 0)}
+.eyes{position:absolute;left:50%;top:7px;translate:-50% 0;display:flex;gap:6px}
+.eyes b{position:relative;width:11px;height:14px;border-radius:50%;background:#fff;overflow:hidden}
+.eyes b i{position:absolute;left:3px;top:4px;width:5px;height:7px;border-radius:50%;background:#000}
+.np{position:absolute;left:18px;right:18px;top:34px;font:400 15px/1.45 var(--sys);color:#fff;opacity:0}
+.np em{display:block;font:500 10px var(--mono);letter-spacing:.06em;color:rgb(255 255 255 / .45);margin:6px 0 2px;font-style:normal}
+.np .w{transition:none}.np .w.said{color:rgb(255 255 255 / .34)}
+.np .hl{background:rgb(246 227 160 / .28);border-radius:3px;padding:0 2px}
+.box{height:64px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 78%,transparent)}
+.box>div{will-change:transform}
+.pace{position:absolute;right:16px;bottom:8px;font:500 10px var(--mono);color:#cfc6ff;opacity:0}
+.pace:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#8f7bff;margin-right:6px;vertical-align:1px}
+
+/* call scenes */
+.call{inset:24px 0 0 0;background:#202124;padding:16px;display:grid;gap:10px}
+.tile{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#4c5a6b,#2d3541)}
+.tile .who{position:absolute;left:50%;top:46%;translate:-50% -50%;width:clamp(40px,15%,110px);aspect-ratio:1;border-radius:50%}
+.tile .sh{position:absolute;left:50%;bottom:-6%;translate:-50% 0;width:clamp(90px,34%,250px);aspect-ratio:2;border-radius:50% 50% 0 0}
+.tile .nm{position:absolute;left:12px;bottom:10px;font:500 12px var(--sys);color:#fff;text-shadow:0 1px 4px rgb(0 0 0 / .6)}
+.self{position:absolute;right:26px;bottom:62px;width:150px;height:92px;border-radius:8px;border:2px solid #202124;box-shadow:0 8px 20px -8px #000}
+.ctrls{position:absolute;left:50%;bottom:12px;translate:-50% 0;display:flex;gap:10px}
+.ctrls i{width:34px;height:34px;border-radius:50%;background:#3c4043}.ctrls i.red{width:52px;border-radius:18px;background:#ea4335}
+.wave{display:flex;gap:4px;align-items:center;height:40px}
+.wave i{width:5px;border-radius:3px;background:var(--butter)}
+
+/* slides for the talk */
+.slide{inset:24px 0 0 0;background:#f6f1e6;color:#1c2747;display:flex;flex-direction:column;justify-content:center;padding:0 70px}
+.slide small{font:500 12px var(--mono);color:#717892;letter-spacing:.04em}
+.slide h4{font:500 48px/1.05 var(--serif);margin-top:12px}
+.slide p{font:400 20px var(--serif);color:#3f4a6b;margin-top:14px}
+
+/* side by side */
+.pair{left:50%;top:150px;margin-left:-540px;width:1080px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.mini{position:relative;height:300px;border-radius:12px;background:#0b0b0c;padding:10px 10px 0;box-shadow:0 30px 60px -28px #000}
+.mini .in{position:relative;height:100%;border-radius:6px 6px 0 0;overflow:hidden;background:#f6f1e6}
+.cap{font:500 34px var(--hand);color:var(--butter);text-align:center;margin-top:16px;rotate:-1.5deg}
+
+/* paper cards */
+.card{position:absolute;width:420px;padding:42px 30px 28px;background:#f4ecdc url(../art/page-day.webp) 0 0/256px;color:#1c2747;box-shadow:0 30px 50px -26px #000;font:400 22px/1.4 var(--serif)}
+.card .tape{position:absolute;top:-14px;left:50%;width:130px;translate:-50% 0}
+.card span{display:block;font:500 26px/1 var(--hand);color:#c8433f;margin-bottom:8px}
+.card p{font:400 19px/1.5 var(--serif);color:#3f4a6b;border-top:1px dashed rgb(28 39 71 / .2);padding-top:8px;margin-top:8px}
+
+/* caption: lowercase, one line, bottom left */
+.capt{left:56px;bottom:46px;font:400 40px/1.1 var(--serif);letter-spacing:-.01em;text-shadow:0 2px 20px rgb(0 0 0 / .5)}
+.capt small{display:block;font:400 14px var(--mono);color:var(--soft);margin-top:10px;letter-spacing:.01em}
+.end{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.end .word{font:400 150px/.9 var(--serif);letter-spacing:-.045em;position:relative}
+.end .e{position:relative;display:inline-block}
+.end .e i{position:absolute;left:61%;top:52.5%;width:.05em;height:.058em;border-radius:50%;background:var(--ink);translate:-50% -50%}
+.end p{font:400 18px var(--mono);color:var(--soft);margin-top:26px}
+.end .btn{display:inline-block;margin-top:26px;font:400 17px var(--mono);padding:16px 26px;background:var(--butter);color:#2a2213}
+</style>
+<div class="stage" id="stage">
+  <img class="abs sea" id="sea" src="../art/sea.webp" alt="">
+  <div class="abs scrim"></div>
+  <img class="abs branch" id="branch" src="../art/branches.webp" alt="">
+
+  <!-- laptop -->
+  <div class="abs mac" id="mac"><div class="lid"><div class="scr" id="scr">
+    <img class="abs wall" src="../art/sea-day.webp" alt="">
+    <!-- interview call -->
+    <div class="abs call" id="call" style="grid-template-columns:1fr">
+      <div class="tile"><div class="who" style="background:#d9b8a0"></div><div class="sh" style="background:#3d5a80"></div><span class="nm">priya, interviewer</span></div>
+      <div class="self" style="background:linear-gradient(#6b5a52,#43373a)"></div>
+      <div class="ctrls"><i></i><i></i><i class="red"></i></div>
+    </div>
+    <!-- talk slide -->
+    <div class="abs slide" id="slide"><small>product review, q3</small><h4>what we shipped,<br>and what’s next.</h4><p>three launches, one hard lesson.</p></div>
+    <!-- team meeting grid -->
+    <div class="abs call" id="meet" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+      <div class="tile"><div class="who" style="background:#e6c3a5"></div><div class="sh" style="background:#7a4e8c"></div><span class="nm">maya</span></div>
+      <div class="tile" style="background:linear-gradient(160deg,#5b6a5a,#323a31)"><div class="who" style="background:#b98d6c"></div><div class="sh" style="background:#2f6f5e"></div><span class="nm">sam</span></div>
+      <div class="tile" style="background:linear-gradient(160deg,#6b5b4c,#3a3129)"><div class="who" style="background:#f0cfae"></div><div class="sh" style="background:#9a5b3c"></div><span class="nm">alex</span></div>
+      <div class="tile" style="background:linear-gradient(160deg,#4c5a6b,#2d3541)"><div class="who" style="background:#c89f7f"></div><div class="sh" style="background:#3d5a80"></div><span class="nm">you</span></div>
+    </div>
+    <div class="abs menubar"><b></b><b>Peeka</b><span>File</span><span>Edit</span><span>View</span><span class="r">Wed 3 Dec 9:41</span></div>
+    <div class="abs notch" id="notch">
+      <div class="eyes" id="eyes"><b><i></i></b><b><i></i></b></div>
+      <div class="np" id="np"></div>
+      <div class="pace" id="pace">matching your pace, 146 wpm</div>
+    </div>
+  </div></div><div class="base"></div></div>
+
+  <!-- what you see / what they see -->
+  <div class="abs pair" id="pair">
+    <div><div class="mini"><div class="in"><div class="abs slide" style="inset:0;padding:0 36px"><small>product review, q3</small><h4 style="font-size:30px">what we shipped,<br>and what’s next.</h4></div>
+      <div class="abs notch" style="width:300px;height:96px"><div class="np" style="opacity:1;top:12px;font-size:12px"><em>next</em>three launches, one hard lesson. start with the checkout redesign.</div></div></div></div>
+      <div class="cap">what you see</div></div>
+    <div><div class="mini"><div class="in"><div class="abs slide" style="inset:0;padding:0 36px"><small>product review, q3</small><h4 style="font-size:30px">what we shipped,<br>and what’s next.</h4></div></div></div>
+      <div class="cap">what they see</div></div>
+  </div>
+
+  <!-- practice cards -->
+  <div class="abs" id="prac" style="inset:0">
+    <div class="card" id="q" style="left:150px;top:170px;rotate:-2deg"><img class="tape" src="../art/tape-periwinkle.webp" alt=""><span>asked</span>tell me about a hard tradeoff you made.</div>
+    <div class="card" id="a" style="left:640px;top:210px;rotate:1.5deg"><img class="tape" src="../art/tape-butter.webp" alt=""><span>notes</span>
+      <p id="a1">148 words a minute, steady</p><p id="a2">“like” twice, nothing else</p><p id="a3">lead with the decision, then why.</p></div>
+  </div>
+
+  <div class="abs wave" id="wave" style="left:50%;top:610px;translate:-50% 0"></div>
+  <img class="abs fly" id="f1" src="../art/fly-brimstone.webp" alt="">
+  <img class="abs fly" id="f2" src="../art/fly-cabbage-white.webp" alt="">
+
+  <div class="abs capt" id="capt"></div>
+
+  <div class="abs end" id="end">
+    <svg width="120" height="120" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="t"><rect x="4" y="4" width="92" height="92" rx="24"/></clipPath></defs><rect x="4" y="4" width="92" height="92" rx="24" fill="#fff"/><g clip-path="url(#t)"><path d="M28 0h44v18a12 12 0 0 1-12 12h-20a12 12 0 0 1-12-12z" fill="#111"/><circle cx="42" cy="17" r="6.5" fill="#fff"/><circle cx="58" cy="17" r="6.5" fill="#fff"/><circle id="ep1" cx="43" cy="19" r="3.2" fill="#111"/><circle id="ep2" cx="59" cy="19" r="3.2" fill="#111"/><path d="M28 52H72M28 64H62M28 76H68" stroke="#111" stroke-width="5" stroke-linecap="round"/></g><rect x="5.5" y="5.5" width="89" height="89" rx="22.5" fill="none" stroke="#111" stroke-width="3"/></svg>
+    <div class="word" style="margin-top:20px">p<span class="e">e<i id="w1"></i></span><span class="e">e<i id="w2"></i></span>ka</div>
+    <p>a teleprompter in your notch. free for mac.</p>
+    <span class="btn">usepeeka.pages.dev</span>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ramp=(t,a,b)=>clamp((t-a)/(b-a));                 // 0 before a, 1 after b
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const win=(t,a,b,f=.5)=>Math.min(ease(ramp(t,a,a+f)),1-ease(ramp(t,b-f,b))); // fade in at a, out at b
+const lerp=(a,b,x)=>a+(b-a)*x;
+const DUR=34;
+
+const Q='so, what was the hardest call you made on your last project?';
+const A='probably the name. people kept confusing it with another app, so i tested three options with ten users, picked the clearest one and shipped it the same day.';
+const TALK='three launches this quarter, and one hard lesson. let’s start with the checkout redesign, because it changed how we plan everything after it. conversion went up eleven percent in two weeks.';
+const NOTES=[['launch moves to ','friday'],['maya owns the ','release checklist'],['next sync on ','tuesday']];
+for(let i=0;i<34;i++)$('wave').insertAdjacentHTML('beforeend','<i></i>');
+
+function words(text,shown,said,hl){return text.split(' ').slice(0,shown).map((w,i)=>`<span class="w${i<said?' said':''}">${hl&&hl.includes(w.replace(/[.,]/g,''))?`<span class="hl">${w}</span>`:w}</span>`).join(' ')}
+function caption(t){
+  const C=[[0.6,4.3,'this is peeka.','a teleprompter that lives in your macbook’s notch'],[4.8,11.7,'in an interview','it hears the question and writes an answer'],
+    [12.2,15.3,'only you can see it.','it stays out of screen share'],[15.8,20.8,'in a talk','the script follows your voice'],
+    [21.3,26.3,'in a meeting','say “peeka, take notes”'],[26.8,29.8,'practice','answer out loud, get notes on pace and filler words']];
+  for(const [a,b,h,s] of C){const o=win(t,a,b,.45);if(o>0){$('capt').innerHTML=`${h}<small>${s}</small>`;$('capt').style.opacity=o;$('capt').style.translate=`0 ${(1-o)*12}px`;return}}
+  $('capt').style.opacity=0}
+function look(t,ex,ey){$('eyes').querySelectorAll('i').forEach(p=>p.style.translate=`${ex}px ${ey}px`);
+  const blink=[2.6,9.6,19.2,24.4].some(b=>t>b&&t<b+.14);$('eyes').querySelectorAll('b').forEach(b=>b.style.height=blink?'2px':'14px')}
+function follow(np,said){const box=np.querySelector('.box');if(!box)return;const ws=box.querySelectorAll('.w'),cur=ws[Math.min(said,ws.length-1)];if(!cur)return;
+  const off=Math.max(0,Math.min(cur.getBoundingClientRect().top-box.firstElementChild.getBoundingClientRect().top-22,box.firstElementChild.offsetHeight-box.clientHeight));box.firstElementChild.style.transform=`translateY(${-off}px)`}
+function notch(w,h,glow){const n=$('notch');n.style.width=w+'px';n.style.height=h+'px';n.style.boxShadow=`0 0 ${30*glow}px ${8*glow}px rgb(170 181 242 / ${.55*glow})`}
+
+function seek(t){
+  t=clamp(t,0,DUR);
+  // background and laptop
+  $('sea').style.transform=`scale(${1.04+t*.0015}) translate(${-t*.25}px,0)`;
+  $('branch').style.transform=`scaleX(-1) rotate(${Math.sin(t*.7)*.8}deg)`;
+  const macIn=ease(ramp(t,0,1.3)),macOut=ease(ramp(t,29.9,30.6));
+  const pairOn=win(t,11.9,15.6,.5);
+  $('mac').style.opacity=macIn*(1-macOut)*(1-pairOn*.999)*(1-win(t,26.4,30.2,.5));
+  $('mac').style.transform=`translateY(${(1-macIn)*90}px) scale(${lerp(.96,1,macIn)})`;
+  $('pair').style.opacity=pairOn;$('pair').style.transform=`translateY(${(1-pairOn)*24}px)`;
+
+  // screens: call 4.4–12, slide 15.4–21, meet 21–26.5
+  $('call').style.opacity=win(t,4.4,12.2,.4);$('slide').style.opacity=win(t,15.3,21.2,.4);$('meet').style.opacity=win(t,21,26.8,.4);
+
+  // eyes: look around in the intro, follow what's happening later
+  const ex=t<4.5?Math.sin(t*1.7)*2.5:Math.sin(t*.9)*1.2, ey=t<4.5?Math.cos(t*1.3)*1.4:1.2;look(t,ex,ey);
+
+  // notch states
+  const np=$('np');let w=150,h=30,glow=0,npOp=0,pace=0;
+  if(t>=5&&t<12){const o=ease(ramp(t,5.2,5.9))*(1-ease(ramp(t,11.4,11.9)));w=lerp(150,460,o);h=lerp(30,196,o);npOp=ramp(t,5.8,6.1)*(1-ramp(t,11.3,11.6));
+    const qn=Math.round(clamp((t-6)/1.4)*Q.split(' ').length), an=Math.round(clamp((t-7.6)/.9)*A.split(' ').length), said=Math.floor(clamp((t-8.4)/3)*A.split(' ').length);
+        np.innerHTML=`<em>they</em>${words(Q,qn,0)}${t>7.5?`<em>you</em><div class="box"><div>${words(A,an,said)}</div></div>`:''}`;follow(np,said);pace=ramp(t,8.6,9)*(1-ramp(t,11.2,11.5))}
+  else if(t>=15.4&&t<21.2){const o=ease(ramp(t,15.8,16.5))*(1-ease(ramp(t,20.5,21)));w=lerp(150,480,o);h=lerp(30,150,o);npOp=ramp(t,16.4,16.7)*(1-ramp(t,20.4,20.7));
+    const n=TALK.split(' ').length,said=Math.floor(clamp((t-16.6)/3.9)*n);np.innerHTML=`<div class="box" style="height:96px"><div>${words(TALK,n,said)}</div></div>`;follow(np,said)}
+  else if(t>=21&&t<26.8){glow=win(t,22.2,23.4,.35);const o=ease(ramp(t,22.6,23.2))*(1-ease(ramp(t,26,26.5)));w=lerp(150,400,o);h=lerp(30,140,o);npOp=ramp(t,23,23.3)*(1-ramp(t,25.9,26.2));
+    np.innerHTML='<em>notes</em>'+NOTES.map(([a,b],i)=>t>23.4+i*.8?`<div style="opacity:${ramp(t,23.4+i*.8,23.8+i*.8)}">${a}<span class="hl">${b}</span></div>`:'').join('')}
+  notch(w,h,glow);np.style.opacity=npOp;$('pace').style.opacity=pace;
+  $('eyes').style.opacity=1-clamp((h-30)/30);
+
+  // speech bubble for the meeting
+  // voice wave under the laptop while someone speaks
+  const speaking=Math.max(win(t,8.4,11.4,.3),win(t,16.6,20.5,.3),win(t,21.4,22.4,.2),win(t,27.6,29.6,.3));
+  $('wave').style.opacity=speaking;$('wave').querySelectorAll('i').forEach((b,i)=>b.style.height=(4+speaking*(10+16*Math.abs(Math.sin(t*9+i*.7)*Math.sin(t*3.1+i*.31))))+'px');
+
+  // practice
+  const pr=win(t,26.5,30.3,.5);$('prac').style.opacity=pr;
+  $('q').style.transform=`translateY(${(1-ease(ramp(t,26.5,27.2)))*30}px)`;
+  $('a').style.opacity=ramp(t,27.4,27.9);$('a').style.transform=`translateY(${(1-ease(ramp(t,27.4,28.1)))*30}px)`;
+  ['a1','a2','a3'].forEach((id,i)=>$(id).style.opacity=ramp(t,28+i*.55,28.35+i*.55));
+
+  // end card
+  const en=ease(ramp(t,30.4,31.3));$('end').style.opacity=en;$('end').style.transform=`translateY(${(1-en)*20}px)`;
+  const lx=Math.sin(t*1.4)*.045*150,ly=Math.cos(t*1.1)*.012*150;['w1','w2'].forEach(id=>$(id).style.transform=`translate(${lx}px,${ly}px)`);
+  $('ep1').setAttribute('transform',`translate(${Math.sin(t*1.4)*1.6} 0)`);$('ep2').setAttribute('transform',`translate(${Math.sin(t*1.4)*1.6} 0)`);
+
+  // two butterflies: one crosses the intro, both drift through the end
+  const f1=t<5?ramp(t,.4,4.6):ramp(t,30.2,34), f2=ramp(t,30.8,34);
+  $('f1').style.opacity=(t<5?win(t,.4,4.6,.3):win(t,30.2,34,.4));$('f2').style.opacity=win(t,30.8,34,.4);
+  $('f1').style.transform=`translate(${lerp(1180,120,f1)}px,${300-180*Math.sin(f1*Math.PI)+Math.sin(t*6)*6}px) rotate(${-20+Math.sin(t*5)*8}deg) scaleX(${.55+.45*Math.abs(Math.cos(t*14))})`;
+  $('f2').style.transform=`translate(${lerp(-80,1100,f2)}px,${560-260*f2+Math.sin(t*5)*8}px) rotate(${14+Math.sin(t*4)*8}deg) scaleX(${.55+.45*Math.abs(Math.cos(t*12))})`;
+  caption(t);
+}
+window.seek=seek;window.DUR=DUR;
+const q=new URLSearchParams(location.search);
+if(q.has('play')){const s=performance.now();(function f(){seek(((performance.now()-s)/1000)%DUR);requestAnimationFrame(f)})()}
+else seek(+q.get('t')||0);
+</script>

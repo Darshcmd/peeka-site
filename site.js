@@ -310,52 +310,14 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
 show('interview');
 if(!reduce)setInterval(()=>{fr++;T[cur].draw(tre,fr)},360);
 
-/* ---------- trailer: one clock drives every scene ---------- */
+/* ---------- trailer: a muted video that plays only while it is on screen ---------- */
 (()=>{
-const film=document.getElementById('film');
-const S=[
-  {k:'open',d:4.2,cap:'an interview on google meet.'},
-  {k:'call',d:4.8,cap:'the interviewer asks a question.'},
-  {k:'notch',d:5.6,cap:'peeka writes an answer under the camera.'},
-  {k:'share',d:5,cap:'it doesn’t show up on screen share.'},
-  {k:'talk',d:6.6,cap:'in a talk, it follows your voice.'},
-  {k:'meet',d:6.6,cap:'in a meeting, ask it for notes.'},
-  {k:'prac',d:6,cap:'practice with a mock interviewer.'},
-  {k:'priv',d:5,cap:'your voice stays on your mac.'},
-  {k:'end',d:6,cap:''},
-];
-let acc=0;S.forEach(x=>{x.t0=acc;acc+=x.d});const total=acc;
-const scs=[...film.querySelectorAll('.sc')],cap=document.getElementById('fcap'),bg=film.querySelector('.f-bg'),bar=document.getElementById('fbar');
-bar.innerHTML=S.map(x=>`<i style="flex:${x.d}"><b></b></i>`).join('');const fills=[...bar.querySelectorAll('b')];
-const W='thanks for having me. today i want to show you something small that changed how i give talks.'.split(' ');
-const fw=document.getElementById('fwords');fw.innerHTML='<div>'+W.map(w=>`<span>${w}</span>`).join(' ')+'</div>';const fws=[...fw.querySelectorAll('span')];
-const waves=[document.getElementById('fwave'),document.getElementById('fwave2')];waves.forEach(w=>w.innerHTML='<i></i>'.repeat(18));
-let t=0,playing=false,last=0,cur=-1;
-function render(){
-  let i=S.findIndex(x=>t<x.t0+x.d);if(i<0)i=S.length-1;const sc=S[i],l=t-sc.t0;
-  if(i!==cur){cur=i;film.dataset.scene=sc.k;scs.forEach(e=>e.classList.toggle('on',e.dataset.s.split(' ').includes(sc.k)));
-    cap.classList.remove('on');setTimeout(()=>{if(cur===i){cap.textContent=sc.cap;cap.classList.toggle('on',!!sc.cap)}},sc.k==='open'?250:420)}
-  film.querySelectorAll('.sc.on [data-at]').forEach(e=>e.classList.toggle('in',l>=+e.dataset.at));
-  film.querySelectorAll('.sc:not(.on) [data-at].in').forEach(e=>e.classList.remove('in'));
-  bg.style.transform=`scale(${1.04+.1*t/total}) translateX(${-1.5*t/total}%)`;
-  if(sc.k==='talk'){const n=Math.floor((l-.6)*3.1);fws.forEach((s,j)=>s.classList.toggle('said',j<n))}
-  if(sc.k==='talk'||sc.k==='prac'){const w=waves[sc.k==='talk'?0:1];[...w.children].forEach((b,j)=>b.style.height=(18+70*Math.abs(Math.sin(t*7+j*.9)*Math.sin(t*2.3+j*.4)))+'%')}
-  S.forEach((x,j)=>fills[j].style.width=(j<i?100:j>i?0:l/x.d*100)+'%');
-  bar.setAttribute('aria-valuenow',Math.round(t/total*100));
-}
-const icon=document.getElementById('fpi'),pbtn=document.getElementById('fplay');
-function setPlay(v){playing=v;film.classList.toggle('paused',!v);film.classList.remove('idle');icon.setAttribute('d',v?'M4 3h3v10H4zM9 3h3v10H9z':'M4 2.5v11l9-5.5z');pbtn.setAttribute('aria-label',v?'pause':'play');if(v){if(t>=total-.05)t=0;last=performance.now();requestAnimationFrame(loop)}}
-function loop(now){if(!playing)return;t+=Math.min(.1,(now-last)/1000);last=now;if(t>=total){t=total-.001;render();setPlay(false);return}render();requestAnimationFrame(loop)}
-pbtn.addEventListener('click',()=>setPlay(!playing));
-document.getElementById('fstart').addEventListener('click',()=>setPlay(true));
-function seek(e){const r=bar.getBoundingClientRect();t=clamp((e.clientX-r.left)/r.width,0,.999)*total;cur=-1;render()}
-bar.addEventListener('click',seek);
-bar.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();
-  const i=S.findIndex(x=>t<x.t0+x.d);const j=clamp(i+d,0,S.length-1);t=S[j].t0+.01;cur=-1;render()});
-film.addEventListener('keydown',e=>{if(e.key===' '&&e.target===film){e.preventDefault();setPlay(!playing)}});
-render();
-if(reduce){film.classList.add('idle','paused')}
-else{let started=false;new IntersectionObserver(([e])=>{if(e.isIntersecting&&!started){started=true;setPlay(true)}else if(!e.isIntersecting&&playing){setPlay(false)}},{threshold:.55}).observe(film)}
+const v=document.getElementById('filmv'),tog=document.getElementById('ftog');if(!v)return;
+let user=false;
+tog.addEventListener('click',()=>{user=!v.paused;if(v.paused){v.play()}else v.pause();tog.setAttribute('aria-label',v.paused?'play':'pause')});
+v.addEventListener('play',()=>tog.setAttribute('aria-label','pause'));v.addEventListener('pause',()=>tog.setAttribute('aria-label','play'));
+if(reduce){v.preload='metadata';return}
+new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!user)v.play().catch(()=>{})}else if(!v.paused)v.pause()},{threshold:.4}).observe(v);
 })();
 
 /* ---------- clippings land the first time they come into view ---------- */
