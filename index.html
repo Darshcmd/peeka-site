@@ -14,7 +14,7 @@
 <link rel="preload" as="image" href="art/sea-day.webp" media="(prefers-color-scheme: light)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist+Mono:wght@400;500&family=Caveat:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Geist+Mono:wght@400;500&family=Caveat:wght@500&display=swap">
 <style>
 /* layout: a framed collage hero (painted sea, cut-out branches and walkers, live notch on top),
    then a calm single column: statement, trailers, benefits, clippings, timeline, faq, maker, footer. */
@@ -27,7 +27,7 @@
   --scene-filter:none; --stars:1; --night:1; --day:0; --scene:url(art/sea.webp); --sky:#0d1f2c;
   --cta:#f3e3a8; --cta-ink:#2a2213; --pill-bg:rgb(38 28 14 / .62); --pill-ring:inset 0 0 0 1px rgb(243 227 168 / .38);
   --hero-ink:#f6efdc; --hero-soft:#dfe3ea; --ring:#aab5f2;
-  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --serif:"EB Garamond","Iowan Old Style",Georgia,serif;
   --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --hand:"Caveat","Bradley Hand","Segoe Print",cursive;
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -468,6 +468,8 @@ a.way:hover b{text-decoration:underline;text-underline-offset:5px}
 .polaroid .tape{position:absolute;top:-12px;left:50%;width:96px;translate:-50% 0;rotate:3deg}
 .polaroid div{aspect-ratio:1;background:var(--scene) 62% 25%/cover;display:grid;place-items:center}
 .polaroid .mark{filter:drop-shadow(0 8px 10px rgb(0 0 0 / .4))}
+.polaroid .me{position:static;inset:auto;translate:none;rotate:none;width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;min-width:0}
+.polaroid div:has(.me){display:block;overflow:hidden}
 .polaroid span{position:absolute;bottom:9px;left:0;right:0;text-align:center;font:500 22px var(--hand);color:var(--ink-soft)}
 
 /* ================= closing ================= */
@@ -793,7 +795,7 @@ and nobody on this call can see it.</textarea>
 <section class="s">
   <h2>made by one person, slowly.</h2>
   <div class="maker">
-    <div class="polaroid"><img loading="lazy" decoding="async" class="tape" src="art/tape-cream.webp" alt=""><div><span data-mark="104"></span></div><span>darsh</span></div>
+    <div class="polaroid"><img loading="lazy" decoding="async" class="tape" src="art/tape-cream.webp" alt=""><div><img class="me" src="assets/darsh.webp" width="640" height="640" loading="lazy" decoding="async" alt="darsh"></div><span>darsh</span></div>
     <div style="flex:1;min-width:240px">
       <p style="color:var(--ink-soft)">hi, i’m darsh. i made peeka because i kept looking down at my notes in interviews. if it helps you look up instead, that’s the whole point.</p>
       <div class="cta" style="justify-content:flex-start;margin-top:22px"><a class="btn torn" href="https://buymeacoffee.com/darshsoni" target="_blank" rel="noopener">buy me a coffee</a><a class="quiet" href="https://github.com/Darshcmd" target="_blank" rel="noopener">github</a></div>
