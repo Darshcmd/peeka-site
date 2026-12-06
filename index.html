@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://peeka.goatcounter.com; connect-src 'none'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://peeka.goatcounter.com; connect-src 'none'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Peeka, a teleprompter in your notch</title>
@@ -12,6 +12,7 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="preload" as="image" href="art/sea.webp" media="(prefers-color-scheme: dark), (prefers-color-scheme: no-preference)" fetchpriority="high">
 <link rel="preload" as="image" href="art/sea-day.webp" media="(prefers-color-scheme: light)" fetchpriority="high">
+<link rel="preload" href="assets/may/MayWritingV1-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Geist+Mono:wght@400;500&family=Caveat:wght@500&display=swap">
@@ -27,9 +28,10 @@
   --scene-filter:none; --stars:1; --night:1; --day:0; --scene:url(art/sea.webp); --sky:#0d1f2c;
   --cta:#f3e3a8; --cta-ink:#2a2213; --pill-bg:rgb(38 28 14 / .62); --pill-ring:inset 0 0 0 1px rgb(243 227 168 / .38);
   --hero-ink:#f6efdc; --hero-soft:#dfe3ea; --ring:#aab5f2;
-  --serif:"EB Garamond","Iowan Old Style",Georgia,serif;
-  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+  --serif:"May Writing","EB Garamond","Iowan Old Style",Georgia,serif;
+  --mono:"May Writing Label","Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --code:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --hand:"May Writing","Caveat","Bradley Hand","Segoe Print",cursive;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
@@ -397,7 +399,14 @@ footer.site{margin-top:70px}
 .links a:hover{color:var(--accent)}
 .fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:30px;color:var(--ink-dim);font:400 13px var(--mono)}
 .fine a{text-underline-offset:4px}
-.word{font:400 clamp(96px,26vw,300px)/.8 var(--serif);white-space:nowrap;letter-spacing:-.05em;text-align:center;margin:44px 0 0;user-select:none;overflow:hidden;padding-bottom:.08em}
+@font-face{font-family:"May Writing";src:url(assets/may/MayWritingV1-Regular.ttf) format("truetype");font-display:swap}
+/* the same face a touch bigger for small labels, buttons and tabs */
+@font-face{font-family:"May Writing Label";src:url(assets/may/MayWritingV1-Regular.ttf) format("truetype");font-display:swap;size-adjust:118%}
+.credits pre,kbd,code{font-family:var(--code)}
+.may-ic{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.18em;margin:0 .12em}
+:root[data-theme="dark"] .may-ic{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .may-ic{filter:invert(1)}}
+.word{font:400 clamp(96px,26vw,300px)/.8 "EB Garamond",Georgia,serif;white-space:nowrap;letter-spacing:-.05em;text-align:center;margin:44px 0 0;user-select:none;overflow:hidden;padding-bottom:.08em}
 .word .e{position:relative;display:inline-block}
 .word .e i{position:absolute;left:61%;top:52.5%;width:.05em;height:.058em;border-radius:50%;background:var(--ink);translate:-50% -50%;transition:transform .25s ease-out}
 .credits{margin-top:10px;color:var(--ink-dim);font-size:15px}
@@ -659,7 +668,7 @@ and nobody on this call can see it.</textarea>
 <div class="wrap">
 <footer class="site">
   <nav class="links" aria-label="footer"><a href="#download">download</a><a href="#features">features</a><a href="#install">install guide</a><a href="#faq">questions</a><a href="https://github.com/Darshcmd/peeka-site/releases">changelog</a><a href="https://buymeacoffee.com/darshsoni" target="_blank" rel="noopener">coffee</a><a href="https://github.com/Darshcmd" target="_blank" rel="noopener">github</a></nav>
-  <div class="fine"><span>free for macOS 14 and later, windows and linux coming soon, made by darsh in 2026</span><a href="#top">back to top</a></div>
+  <div class="fine"><span>free for macOS 14 and later, windows and linux coming soon, made with <img class="may-ic" src="assets/may/heart.webp" alt="love" style="filter:none"> by darsh, <img class="may-ic" src="assets/may/copyright.webp" alt="copyright"> 2026</span><a href="#top">back to top <img class="may-ic" src="assets/may/arrowright.webp" alt="" style="rotate:-90deg"></a></div>
   <details class="credits"><summary>pictures and credits</summary>
     <p>the night sea, the day sea (ryuga island, 1926) and the cherry branches come from woodblock prints by kawase hasui and hiroshi yoshida, and the pressed butterflies from 19th-century natural history plates, all in the public domain. the flying butterflies, tapes, papers and stars are from the hibi website by schmayterling, used under the mit license below.</p>
     <pre>MIT License
