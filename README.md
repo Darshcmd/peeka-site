@@ -7,7 +7,7 @@
 </a>
 
 <p align="center">
-  <a href="https://github.com/Darshcmd/peeka-site/releases/latest/download/Peeka.dmg"><b>download for mac</b></a>
+  <a href="https://usepeeka.pages.dev/download/Peeka.dmg"><b>download for mac</b></a>
   &nbsp;&nbsp;&nbsp;
   <a href="https://usepeeka.pages.dev">website</a>
   &nbsp;&nbsp;&nbsp;
@@ -82,7 +82,7 @@ pick Google Meet, Zoom, Teams, Webex, Slack or FaceTime, or paste your invite li
 
 peeka installs like any mac app. it takes about a minute, and you only do step 3 once.
 
-1. **download [`Peeka.dmg`](https://github.com/Darshcmd/peeka-site/releases/latest/download/Peeka.dmg).**
+1. **download [`Peeka.dmg`](https://usepeeka.pages.dev/download/Peeka.dmg).**
 2. **drag it into Applications.** open the file you downloaded. a window shows peeka and your Applications folder; drag one onto the other, then eject the disk.
 3. **open it the first time.** open peeka from Applications. it isn't notarized by apple yet, so macOS may say it can't check the app. go to **System Settings › Privacy & Security**, scroll down and click **Open Anyway**.
 4. **say yes, then hover the notch.** allow the microphone and speech recognition when asked. interview mode also asks to hear your call's audio.
