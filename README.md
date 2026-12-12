@@ -13,6 +13,8 @@
   &nbsp;&nbsp;&nbsp;
   <a href="#install">install guide</a>
   &nbsp;&nbsp;&nbsp;
+  <a href="https://dev.to/darshsoni/day-2-of-sharing-projects-ive-made-i-put-an-interview-guide-teleprompter-in-my-macbooks-notch-5009">the story</a>
+  &nbsp;&nbsp;&nbsp;
   <a href="https://buymeacoffee.com/darshsoni">buy me a coffee</a>
 </p>
 
@@ -122,6 +124,8 @@ peeka isn't notarized by apple yet, so the first time you open it macOS asks you
 </details>
 
 <br>
+
+how peeka got made, and what broke along the way: [read the post on dev.to](https://dev.to/darshsoni/day-2-of-sharing-projects-ive-made-i-put-an-interview-guide-teleprompter-in-my-macbooks-notch-5009).
 
 every release is on the [releases page](https://github.com/Darshcmd/peeka-site/releases).
 
