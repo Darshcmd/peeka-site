@@ -343,7 +343,7 @@ document.getElementById('theme').addEventListener('click',()=>{const dark=root.d
 /* Visit counts with GoatCounter: no cookies, nothing stored on your device, no personal data.
    Counts a visit, the first time someone tries the demo, and clicks on the download button. */
 (()=>{
-  const GC='https://peeka.goatcounter.com/count';
+  const GC='https://darsh.goatcounter.com/count';
   const local=/^(localhost|127\.|\[::1\]|$)/.test(location.hostname)||navigator.webdriver;
   const send=(p,event)=>{
     if(local)return;
