@@ -40,6 +40,7 @@ pick Google Meet, Zoom, Teams, Webex, Slack or FaceTime, or paste your invite li
 - **it writes a reply.** in your own words, from your background.
 - **it scrolls as you talk.** the reply sits under the camera and moves at your pace. when you finish, peeka waits for the next question.
 - **your pace is yours.** the speed follows you on its own. grab the slider whenever you want to take over.
+- **see where you are.** turn on word highlighting and peeka marks each word as you say it.
 
 <br>
 
