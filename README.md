@@ -42,6 +42,10 @@ pick Google Meet, Zoom, Teams, Webex, Slack or FaceTime, or paste your invite li
 - **your pace is yours.** the speed follows you on its own. grab the slider whenever you want to take over.
 - **see where you are.** turn on word highlighting and peeka marks each word as you say it.
 
+<img alt="a small black creature sits above the ceiling with a speaking tube on its head. your voice comes up the tube, and it cranks a paper scroll down through the notch at your pace" src="readme/fig-01-pace.png" width="100%">
+
+<p align="center"><sub>it listens for your pace and turns the crank to match.</sub></p>
+
 <br>
 
 ## other ways to use it
@@ -73,11 +77,19 @@ pick Google Meet, Zoom, Teams, Webex, Slack or FaceTime, or paste your invite li
 
 ## details
 
+<img alt="a small black creature in a prompter's box holds your words up to you on stage. the call, laptops in theatre seats, sees you but usually only meets the back of the box" src="readme/fig-02-hidden.png" width="100%">
+
+<p align="center"><sub>the call sees you. most screen shares never see the prompter.</sub></p>
+
 - **hidden from screen share.** peeka's windows are marked private, so Zoom, Meet, Teams and most recorders leave them out.
 - **your voice stays on your mac.** speech is turned into text on-device by default.
 - **bring your own model.** use Gemini, Claude, OpenAI or any OpenAI-compatible endpoint, including models running on your own mac. keys live in the macOS Keychain.
 - **lives in your menu bar and notch.** on macs without a notch it shows a small pill at the top of the screen.
 - **first-launch tour.** the first time you open peeka, a short tour points out each control.
+
+<img alt="the call's audio stops at a heavy curtain inside your mac. a small black creature writes it down and slides only paper under the curtain to your ai model" src="readme/fig-03-text-only.png" width="100%">
+
+<p align="center"><sub>by default, speech becomes text on your mac. only text goes to your model: the question and your background.</sub></p>
 
 <br>
 
@@ -137,6 +149,8 @@ every release is on the [releases page](https://github.com/Darshcmd/peeka-site/r
 the website's code is under the [MIT license](LICENSE). the paintings are public domain woodblock prints by Kawase Hasui and Hiroshi Yoshida. the butterflies, tapes and papers are from [hibi](https://github.com/schmayterling/hibi) by schmayterling, used under the MIT license. everything is listed in [CREDITS.md](CREDITS.md).
 
 the readme images and the site's videos are rendered from the website itself: [`film/`](film) has the animation page and the script that renders it frame by frame. found a security problem? see [SECURITY.md](SECURITY.md).
+
+the hand-drawn figures are separate, in the style of [Ian Xiaohei Illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) by Ian (MIT).
 
 <br>
 
