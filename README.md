@@ -42,9 +42,9 @@ pick Google Meet, Zoom, Teams, Webex, Slack or FaceTime, or paste your invite li
 - **your pace is yours.** the speed follows you on its own. grab the slider whenever you want to take over.
 - **see where you are.** turn on word highlighting and peeka marks each word as you say it.
 
-<img alt="a small black creature sits above the ceiling with a speaking tube on its head. your voice comes up the tube, and it cranks a paper scroll down through the notch at your pace" src="readme/fig-01-pace.png" width="100%">
+<img alt="a coast at dusk, read left to right as time. the waves are your voice, and lamps climb the ridge one per line of the reply. you talk and it scrolls, you pause and it waits, you talk faster and it speeds up, you take the slider and it holds the speed you set" src="readme/pace.png" width="100%">
 
-<p align="center"><sub>it listens for your pace and turns the crank to match.</sub></p>
+<p align="center"><sub>the reply climbs as you speak and waits when you stop. take the slider and it keeps your speed until you tap auto. a drawing of the idea, not a measurement.</sub></p>
 
 <br>
 
@@ -77,9 +77,9 @@ pick Google Meet, Zoom, Teams, Webex, Slack or FaceTime, or paste your invite li
 
 ## details
 
-<img alt="a small black creature in a prompter's box holds your words up to you on stage. the call, laptops in theatre seats, sees you but usually only meets the back of the box" src="readme/fig-02-hidden.png" width="100%">
+<img alt="two pictures of the same screen, a lake at dusk. on your mac, peeka hangs from the notch with your words in it. in what most screen shares send, the lake is there and peeka is not" src="readme/screen-share.png" width="100%">
 
-<p align="center"><sub>the call sees you. most screen shares never see the prompter.</sub></p>
+<p align="center"><sub>most screen shares leave peeka out, not all. try it once with a friend first.</sub></p>
 
 - **hidden from screen share.** peeka's windows are marked private, so Zoom, Meet, Teams and most recorders leave them out.
 - **your voice stays on your mac.** speech is turned into text on-device by default.
@@ -87,7 +87,7 @@ pick Google Meet, Zoom, Teams, Webex, Slack or FaceTime, or paste your invite li
 - **lives in your menu bar and notch.** on macs without a notch it shows a small pill at the top of the screen.
 - **first-launch tour.** the first time you open peeka, a short tour points out each control.
 
-<img alt="the call's audio stops at a heavy curtain inside your mac. a small black creature writes it down and slides only paper under the curtain to your ai model" src="readme/fig-03-text-only.png" width="100%">
+<img alt="a coast at dusk. waves, the call's audio, stop at a sea wall. in the house behind it, your mac, speech becomes text. only paper slips cross the bridge to a tower, the ai model you choose. they carry the question and your background" src="readme/only-text.png" width="100%">
 
 <p align="center"><sub>by default, speech becomes text on your mac. only text goes to your model: the question and your background.</sub></p>
 
@@ -150,7 +150,7 @@ the website's code is under the [MIT license](LICENSE). the paintings are public
 
 the readme images and the site's videos are rendered from the website itself: [`film/`](film) has the animation page and the script that renders it frame by frame. found a security problem? see [SECURITY.md](SECURITY.md).
 
-the hand-drawn figures are separate.
+the illustrated figures are separate.
 
 <br>
 
