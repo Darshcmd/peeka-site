@@ -150,7 +150,7 @@ the website's code is under the [MIT license](LICENSE). the paintings are public
 
 the readme images and the site's videos are rendered from the website itself: [`film/`](film) has the animation page and the script that renders it frame by frame. found a security problem? see [SECURITY.md](SECURITY.md).
 
-the hand-drawn figures are separate, in the style of [Ian Xiaohei Illustrations](https://github.com/helloianneo/ian-xiaohei-illustrations) by Ian (MIT).
+the hand-drawn figures are separate.
 
 <br>
 
