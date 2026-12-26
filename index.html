@@ -299,9 +299,11 @@ kbd{font:400 12px var(--mono);background:var(--paper-2);color:var(--ink);padding
 .film{position:relative;margin-top:40px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0c1a26;box-shadow:var(--shadow)}
 .film video{display:block;width:100%;height:100%;object-fit:cover}
 .f-tog{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;cursor:pointer}
-.f-snd{position:absolute;right:16px;bottom:16px;min-height:44px;padding:8px 18px 11px;border:0;background:#f3e3a8;color:#2a2213;font:inherit;font-size:18px;line-height:1.3;cursor:pointer}
+.f-snd{position:absolute;right:16px;bottom:16px;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#f3e3a8;color:#2a2213;display:grid;place-items:center;cursor:pointer}
+.f-snd svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.f-snd .sp{fill:currentColor}
+.f-snd .on,.f-snd.live .off{display:none}.f-snd.live .on{display:inline}
 .f-snd:focus-visible{outline:2px solid #f6f0e4;outline-offset:3px}
-@media (max-width:760px){.f-snd{right:8px;bottom:8px;padding:6px 14px 9px;font-size:16px}}
+@media (max-width:760px){.f-snd{right:8px;bottom:8px;width:44px;height:44px}}
 .f-tog:focus-visible{outline:2px solid #f6f0e4;outline-offset:-6px;border-radius:16px}
 @media (max-width:760px){.film{border-radius:12px}}
 
@@ -550,7 +552,7 @@ and nobody on this call can see it.</textarea>
       <source src="film/film.mp4" type="video/mp4">
     </video>
     <button class="f-tog" id="ftog" aria-label="pause"></button>
-    <button class="f-snd" id="fsnd" aria-label="turn sound on">sound on</button>
+    <button class="f-snd" id="fsnd" aria-label="turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9.500v5h3.500L12.500 19V5L7.500 9.500Z"/><path class="on" d="M15.500 9.200q2 2.800 0 5.600M18.200 6.800q4 5.200 0 10.400"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
   </div>
 </section>
 
@@ -689,4 +691,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 </footer>
 </div>
 
-<script src="site.js?v=c10ba125"></script>
+<script src="site.js?v=13f62d48"></script>

@@ -19,12 +19,12 @@ body{overflow:hidden;background:#0d1f2c}
 /* the laptop */
 .mac{left:960px;top:0;width:0;height:0}
 .in{position:absolute;left:-716px;top:0;width:1432px}
-.lid{background:#0b0a0f;border-radius:30px 30px 0 0;padding:16px 16px 0;box-shadow:0 50px 90px -20px rgb(0 0 0/.75),inset 0 0 0 2px rgb(255 255 255/.12)}
+.lid{position:relative;padding:16px 16px 0}.fr{position:absolute;inset:0 0 -4px;background:#000;border-radius:34px 34px 0 0;box-shadow:0 0 0 7px #f6efdc,16px 22px 0 7px rgb(8 20 34/.42);filter:var(--w)}
 .scr{position:relative;width:1400px;height:744px;border-radius:14px 14px 0 0;overflow:hidden;background:#6fa8c8 url(../art/sea-day.webp) 50% 38%/cover}
-.base{position:absolute;left:-70px;width:1572px;height:24px;background:linear-gradient(#dfe2e8,#8f949f);border-radius:3px 3px 26px 26px}
-.base:after{content:"";position:absolute;left:50%;top:0;width:220px;height:10px;margin-left:-110px;background:#9ea3ad;border-radius:0 0 12px 12px}
-.mb{position:absolute;inset:0 0 auto;height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font:500 19px system-ui;color:#fff;background:rgb(20 40 60/.42)}
-.mb b{font-weight:700;margin-right:22px}
+.who{overflow:visible}.base{position:absolute;top:752px;left:-74px;width:1580px;height:34px;background:#f6efdc;border:7px solid #1b1820;border-radius:8px 8px 30px 30px;box-shadow:0 0 0 6px #f6efdc,16px 20px 0 4px rgb(8 20 34/.42);filter:var(--w)}
+.base:after{content:"";position:absolute;left:50%;top:-2px;width:220px;height:11px;margin-left:-110px;background:#1b1820;border-radius:0 0 12px 12px}
+.mb{position:absolute;inset:0 0 auto;height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font:27px/1 May;color:#1b1820;background:#f6efdc;border-bottom:5px solid #1b1820;-webkit-text-stroke:.7px}
+.mb b{font-weight:400;margin-right:26px;-webkit-text-stroke:1.6px}
 /* the notch, as in the app: black, two eyes, opens downward */
 .notch{position:absolute;left:50%;top:0;background:#000;overflow:hidden;z-index:5}
 .eye{position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;top:8px;overflow:hidden}
@@ -35,19 +35,23 @@ body{overflow:hidden;background:#0d1f2c}
 .wr{color:rgb(255 255 255/.55);position:absolute;left:0}
 .tn{width:600px;margin-left:-300px}.tn div{white-space:nowrap}.tn b{font-weight:600;background:#FAE06B;color:#000;border-radius:9px;padding:1px 9px}
 /* windows */
-.win{position:absolute;left:90px;top:76px;width:1220px;height:640px;border-radius:16px;overflow:hidden;box-shadow:0 34px 70px -24px rgb(0 0 0/.8)}
-.dark{background:#1b1a22}.light{background:#fbf7ee;color:#1c2747}
-.tb{height:46px;display:flex;gap:10px;align-items:center;padding:0 18px;font:500 19px system-ui;background:#24232c;color:#ccc}.light .tb{background:#eee6d4;color:#717892}
-.tb i{width:14px;height:14px;border-radius:50%}
-.wave{display:flex;gap:6px;align-items:center;justify-content:center;height:60px}.wave i{width:8px;border-radius:4px;background:#FAE06B}
-.tile{position:absolute;width:589px;height:276px;border-radius:14px;overflow:hidden}
-.pill{position:absolute;bottom:14px;background:rgb(12 12 18/.86);color:#fff;font:500 27px/1 system-ui;padding:13px 20px 15px;border-radius:14px;white-space:nowrap}
-.bub{position:absolute;right:250px;bottom:120px;background:#f3e3a8;color:#2a2213;font:46px/1 May;padding:20px 28px 24px;border-radius:26px 26px 4px 26px;white-space:nowrap;transform-origin:100% 100%;-webkit-text-stroke:1px}
-.box{border:2px solid rgb(28 39 71/.16);border-radius:14px;background:#fff}
-.lab{font:600 26px system-ui}.cap{left:0;width:1920px;text-align:center;-webkit-text-stroke:1.8px currentColor}
+.win{position:absolute;left:90px;top:76px;width:1220px;height:640px;border-radius:20px;overflow:hidden;background:#fbf4e2;color:#1b1820;font-family:May;-webkit-text-stroke:.8px;border:7px solid #1b1820;filter:var(--w) drop-shadow(12px 14px 0 rgb(8 20 34/.4))}
+.tb{position:relative;height:46px;display:flex;gap:10px;align-items:center;padding:0 16px;font:28px/1 May;background:#f6efdc;border-bottom:5px solid #1b1820;z-index:2}
+.tb i{width:19px;height:19px;border-radius:50%;border:4px solid #1b1820}
+.vw{position:absolute;inset:46px 0 0;overflow:hidden}.grain{position:absolute;inset:0;background:url(../art/page-day.webp) 0 0/420px;mix-blend-mode:multiply;opacity:.55}
+.wave{display:flex;gap:6px;align-items:center;justify-content:center;height:60px}.wave i{width:9px;border-radius:5px;background:#1b1820}
+.tile{position:absolute;width:594px;height:283px;overflow:hidden;border:6px solid #1b1820;border-radius:16px}
+.nm{background:#fbf4e2;border:4px solid #1b1820;border-radius:10px;font:27px/1 May;padding:3px 12px 7px}
+.pill{position:absolute;bottom:12px;background:#fbf4e2;border:5px solid #1b1820;font:34px/1 May;padding:8px 18px 14px;border-radius:16px;white-space:nowrap}
+.bub{position:absolute;right:270px;bottom:110px;background:#FAE06B;font:52px/1 May;padding:18px 30px 28px;border:6px solid #1b1820;border-radius:28px 28px 4px 28px;white-space:nowrap;transform-origin:100% 100%;-webkit-text-stroke:1.2px}
+.box{border:5px solid #1b1820;border-radius:16px;background:#fffdf6}
+.hi{background:#FAE06B;border-radius:10px;padding:0 12px 6px}
+.lab{font:34px/1 May}.cap{left:0;width:1920px;text-align:center;-webkit-text-stroke:1.8px currentColor}
 .sk{-webkit-text-stroke:3.4px #14213f;color:#14213f;text-shadow:0 0 30px #fbeecb,0 0 8px #fbeecb;line-height:1}
 </style>
-<body><div id="st">
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="w0" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="w1" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="w2" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="2" seed="27"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="st">
 <img id="sea" class="abs" src="../art/sea.webp" alt=""><div id="stars" class="abs"></div><div id="scrim" class="abs"></div>
 <div id="branch" class="abs"><img src="../art/branches.webp" alt=""></div>
 <div id="mac2" class="abs mac"></div><div id="mac" class="abs mac"></div>
@@ -64,6 +68,7 @@ body{overflow:hidden;background:#0d1f2c}
  <div id="o2" class="abs cap" style="top:716px;font-size:66px;line-height:1">the notch that knows your lines.</div>
  <div id="o3" class="abs cap" style="top:842px"><span style="display:inline-block;background:#f3e3a8;color:#2a2213;font-size:60px;line-height:1;padding:24px 48px 30px">free for mac</span></div>
 </div></div>
+<script src="people.js"></script>
 <script>
 const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k;
 const P=(t,a,d)=>cl((t-a)/d),eo=k=>1-Math.pow(1-k,4),io=k=>k<.5?8*k**4:1-Math.pow(-2*k+2,4)/2,ei=k=>k*k*k;
@@ -78,49 +83,38 @@ const TALK='Hi, today I’ll show you how I plan a whole week in ten minutes. Fi
 const SLIDE='Three launches, one hard lesson. Start with the checkout redesign, then take questions.';
 const ANS='I used it every day before I applied. I kept a list, um, of three things I’d fix, and, um, I’d love to start with search.';
 
-const bob=`<path d="M58 96C50 30 84 10 118 10S182 34 173 98C176 136 170 150 162 158L68 158C60 146 56 126 58 96Z" fill="H"/>`,
- bobF=`<path d="M66 90C66 40 96 30 118 30C146 32 166 52 164 90C146 84 130 74 122 58C112 76 90 86 66 90Z" fill="H"/>`,
- shortF=`<path d="M68 88C62 34 92 20 118 22C150 22 170 42 162 88C158 70 150 62 138 60C118 66 96 62 84 58C74 66 70 76 68 88Z" fill="H"/>`,
- bun=`<circle cx="115" cy="18" r="20" fill="H"/>`,beard=`<path d="M74 100C76 140 96 150 115 150S154 140 156 100C150 118 138 114 115 114S80 118 74 100Z" fill="H"/>`;
-const person=(o)=>`<svg class="abs" style="${o.at}" viewBox="0 0 230 240"><path d="M20 240C20 176 62 158 115 158S210 176 210 240Z" fill="${o.shirt}"/><path d="M92 126h46v40q-23 22-46 0Z" fill="${o.neck}"/>${((o.long?bob:'')+(o.bun?bun:'')).replaceAll('"H"',`"${o.hair}"`)}<ellipse cx="115" cy="92" rx="42" ry="52" fill="${o.skin}"/>${((o.beard?beard:'')+(o.long?bobF:shortF)).replaceAll('"H"',`"${o.hair}"`)}<circle cx="99" cy="94" r="4" fill="#2b2028"/><circle cx="132" cy="94" r="4" fill="#2b2028"/><ellipse class="mouth ${o.id}" cx="115" cy="122" rx="11" ry="3" fill="#7a3340"/>${o.extra||''}</svg>`;
-const dots='<i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp; ';
+const dots='<i style="background:#d9604c"></i><i style="background:#f3c64c"></i><i style="background:#5f8f63"></i>&nbsp; ';
 const waves=n=>'<i></i>'.repeat(n);
-const you={shirt:'#b9aaff',neck:'#b07f60',skin:'#c99677',hair:'#3a2a22'};
-const ring=(v,s)=>`<svg viewBox="0 0 100 100" style="width:${s}px;flex:none"><circle cx="50" cy="50" r="43" fill="none" stroke="#1c274714" stroke-width="11"/><circle class="arc" cx="50" cy="50" r="43" fill="none" stroke="#34a853" stroke-width="11" stroke-linecap="round" stroke-dasharray="270.2" transform="rotate(-90 50 50)"/><text x="50" y="64" text-anchor="middle" font-family="system-ui" font-weight="600" font-size="40" fill="#1c2747">${v}</text></svg>`;
-const tile=(l,t,bg,who,name,right,say)=>`<div class="tile" style="left:${l}px;top:${t}px;background:${bg}">${who}<div class="abs rg" style="inset:0;border:6px solid #FAE06B;border-radius:14px"></div>${say?`<div class="pill" style="${right?'right':'left'}:14px">${say}</div>`:''}<div class="abs nm" style="${right?'right':'left'}:20px;top:16px;font:500 23px system-ui;color:#fff">${name}</div></div>`;
+const grain='<div class="grain"></div>';
+const ring=(v,s)=>`<svg viewBox="0 0 100 100" style="width:${s}px;flex:none"><circle cx="50" cy="50" r="40" fill="#fffdf6" stroke="#1b1820" stroke-width="17"/><circle cx="50" cy="50" r="40" fill="none" stroke="#f6efdc" stroke-width="10"/><circle class="arc" cx="50" cy="50" r="40" fill="none" stroke="#5f8f63" stroke-width="10" stroke-dasharray="251.3" transform="rotate(-90 50 50)"/><text x="50" y="66" text-anchor="middle" font-family="May" font-size="48" fill="#1b1820" stroke="#1b1820">${v}</text></svg>`;
+const tile=(l,t,who,name,right,say)=>`<div class="tile" style="left:${l}px;top:${t}px">${room(who=='you'?'me':who)}${person(who,`${right?'right':'left'}:10px;top:-6px;width:270px`)}${grain}<div class="abs rg" style="inset:0;border:9px solid #FAE06B;border-radius:9px"></div>${say?`<div class="pill" style="${right?'right':'left'}:14px">${say}</div>`:''}<div class="abs nm" style="${right?'right':'left'}:14px;top:12px">${name}</div></div>`;
 
-const scr=()=>`<div class="in"><div class="lid"><div class="scr"><div class="mb"><span><b>Peeka</b>File&nbsp;&nbsp;&nbsp;Edit&nbsp;&nbsp;&nbsp;View</span><span>9:41</span></div>
-<div class="win dark interview"><div class="tb">${dots}interview call</div><div class="abs" style="inset:46px 0 0;background:linear-gradient(#73849a,#3c4656)"></div>
- ${person({id:'m1',at:'left:405px;top:246px;width:410px',shirt:'#2d3e66',neck:'#c98f70',skin:'#e3b08e',hair:'#2b2028',long:1})}
- <div class="abs" style="right:26px;bottom:26px;width:250px;height:176px;border-radius:14px;background:linear-gradient(#7a665c,#43373a);overflow:hidden">${person({...you,id:'m2',at:'left:40px;top:22px;width:170px'})}</div>
- <div class="abs wave w1" style="right:26px;bottom:212px;width:250px">${waves(15)}</div></div>
-<div class="win dark talk"><div class="tb">${dots}camera</div><div class="abs" style="inset:46px 0 0;background:linear-gradient(#c9a58c,#8a6a62)"></div>
- <div class="abs" style="left:70px;top:330px;width:250px;height:16px;background:#5c423c"></div><div class="abs" style="left:100px;top:250px;width:30px;height:80px;background:#2f6f5e"></div><div class="abs" style="left:134px;top:236px;width:24px;height:94px;background:#f3e3a8"></div><div class="abs" style="left:162px;top:262px;width:36px;height:68px;background:#aab5f2"></div>
- ${person({...you,id:'m3',at:'left:395px;top:238px;width:430px',extra:'<g class="mug"><path d="M-20 -14h34v30q0 8-8 8h-18q-8 0-8-8Z" fill="#fbf7ee"/><path d="M14 -6q15 0 15 11t-15 11" fill="none" stroke="#fbf7ee" stroke-width="5"/><ellipse cx="-4" cy="28" rx="19" ry="12" fill="#c99677"/></g>'})}
- <div class="abs" style="left:34px;bottom:34px;display:flex;align-items:center;gap:14px;background:rgb(20 14 16/.72);color:#fff;border-radius:40px;padding:14px 26px;font:600 28px system-ui"><i class="rec" style="width:20px;height:20px;border-radius:50%;background:#ff5b57"></i><span class="clock">0:42</span></div>
- <div class="abs wave w3" style="right:40px;bottom:32px;width:260px">${waves(17)}</div></div>
-<div class="win dark meet"><div class="tb">${dots}team call</div>
- ${tile(14,60,'linear-gradient(160deg,#5f7088,#37414f)',person({id:'m4',at:'left:30px;top:26px;width:240px',shirt:'#7a4e8c',neck:'#d09c78',skin:'#e6c3a5',hair:'#7b4a2c',long:1}),'maya',0,'let’s move the demo to thursday.')}
- ${tile(617,60,'linear-gradient(160deg,#6d7f6c,#394237)',person({id:'m5',at:'right:30px;top:26px;width:240px',shirt:'#2f6f5e',neck:'#9c7355',skin:'#b98d6c',hair:'#1f1a1a',beard:1}),'sam',1,'i’ll send the pricing draft.')}
- ${tile(14,350,'linear-gradient(160deg,#80705f,#40362d)',person({id:'m6',at:'left:30px;top:26px;width:240px',shirt:'#9a5b3c',neck:'#d8b28f',skin:'#f0cfae',hair:'#c9853f',bun:1}),'alex',0,'i’ll book the user calls.')}
- ${tile(617,350,'linear-gradient(160deg,#7a665c,#43373a)',person({...you,id:'m7',at:'right:30px;top:26px;width:240px'}),'you',1,'')}
- <div class="bub">“peeka, take notes.”</div></div>
-<div class="win light study"><div class="tb">${dots}practice</div>
- <div class="abs p1" style="inset:46px 0 0"><div class="abs lab" style="left:64px;top:52px;color:#717892">question 1</div><div class="abs" style="left:64px;top:92px;font:600 54px/64px system-ui;letter-spacing:-1px">Why do you want to work here?</div>
-  <div class="abs box" style="left:64px;right:64px;top:190px;height:236px;padding:28px 32px;font:500 35px/50px system-ui"><span class="ans">${wr(ANS)}</span></div>
-  <div class="abs wave w7" style="left:64px;bottom:58px;width:330px">${waves(21)}</div><div class="abs dn" style="right:64px;bottom:54px;background:#1c2747;color:#fff;border-radius:14px;padding:18px 32px;font:600 29px system-ui">Done Answering</div></div>
- <div class="abs p2" style="inset:46px 0 0"><div class="abs" style="left:64px;top:50px;display:flex;gap:36px;align-items:center">${ring(8,150)}<div><div class="lab" style="color:#717892">How it went</div><div style="font:600 44px/54px system-ui;letter-spacing:-.8px;margin-top:4px">Clear and specific. Easy to believe.</div></div></div>
-  <div class="abs st" style="left:64px;top:232px;font:600 37px system-ui;white-space:nowrap">11 sec, 26 words, <b style="background:#FAE06B;border-radius:10px;padding:3px 12px 5px">142 wpm</b>, <b style="background:#FAE06B;border-radius:10px;padding:3px 12px 5px">2 fillers</b></div>
-  <div class="abs box k1" style="left:64px;top:316px;width:530px;height:218px;padding:28px 32px"><div class="lab" style="color:#278a43">What worked</div><div style="font:500 32px/43px system-ui;margin-top:14px">You use the product, and you showed it.</div></div>
-  <div class="abs box k2" style="right:64px;top:316px;width:530px;height:218px;padding:28px 32px"><div class="lab" style="color:#c06a10">Work on</div><div style="font:500 32px/43px system-ui;margin-top:14px">Lead with the three things you’d fix.</div></div></div></div>
-<div class="win light slide"><div class="tb">${dots}slides</div><div class="abs" style="left:90px;top:330px;font:80px/1.08 May;-webkit-text-stroke:1.6px">what we shipped,<br>and what’s next.</div></div>
+const scr=()=>`<div class="in"><div class="base"></div><div class="lid"><div class="fr"></div><div class="scr"><div class="mb"><span><b>Peeka</b>File&nbsp;&nbsp;&nbsp;Edit&nbsp;&nbsp;&nbsp;View</span><span>9:41</span></div>
+<div class="win interview"><div class="tb">${dots}interview call</div><div class="vw">${room('ines')}${person('ines','left:375px;top:128px;width:430px')}${grain}
+ <div class="abs" style="right:24px;bottom:24px;width:264px;height:200px;border-radius:16px;border:6px solid #1b1820;overflow:hidden;background:#f0cf86">${person('you','left:16px;top:-14px;width:220px')}${grain}</div>
+ <div class="abs wave w1" style="right:24px;bottom:232px;width:264px">${waves(15)}</div></div></div>
+<div class="win talk"><div class="tb">${dots}camera</div><div class="vw">${room('you')}${person('you','left:380px;top:104px;width:440px',MUG)}${grain}
+ <div class="abs" style="left:28px;bottom:26px;display:flex;align-items:center;gap:14px;background:#fbf4e2;border:5px solid #1b1820;border-radius:40px;padding:4px 24px 10px;font:40px/1 May"><i class="rec" style="width:24px;height:24px;border-radius:50%;background:#d9604c;border:4px solid #1b1820;margin-top:6px"></i><span class="clock">0:42</span></div>
+ <div class="abs wave w3" style="right:44px;bottom:28px;width:270px">${waves(17)}</div></div></div>
+<div class="win meet"><div class="tb">${dots}team call</div><div class="vw" style="background:#1b1820">
+ ${tile(6,6,'maya','maya',0,'let’s move the demo to thursday.')}${tile(606,6,'sam','sam',1,'i’ll send the pricing draft.')}${tile(6,295,'alex','alex',0,'i’ll book the user calls.')}${tile(606,295,'you','you',1,'')}
+ <div class="bub">“peeka, take notes.”</div></div></div>
+<div class="win study"><div class="tb">${dots}practice</div><div class="grain" style="top:46px"></div>
+ <div class="abs p1" style="inset:46px 0 0"><div class="abs lab" style="left:58px;top:40px">question 1</div><div class="abs" style="left:58px;top:82px;font:74px/1 May;-webkit-text-stroke:1.8px">why do you want to work here?</div>
+  <div class="abs box" style="left:56px;right:56px;top:188px;height:236px;padding:18px 28px;font:43px/62px May"><span class="ans">${wr(ANS)}</span></div>
+  <div class="abs wave w7" style="left:60px;bottom:52px;width:360px">${waves(21)}</div><div class="abs dn" style="right:56px;bottom:46px;background:#FAE06B;border:6px solid #1b1820;border-radius:18px;padding:8px 34px 18px;font:44px/1 May;-webkit-text-stroke:1.2px">done answering</div></div>
+ <div class="abs p2" style="inset:46px 0 0"><div class="abs" style="left:56px;top:34px;display:flex;gap:34px;align-items:center">${ring(8,164)}<div><div class="lab">how it went</div><div style="font:56px/1.1 May;margin-top:6px;-webkit-text-stroke:1.6px">clear and specific. easy to believe.</div></div></div>
+  <div class="abs st" style="left:58px;top:222px;font:50px/1.2 May;white-space:nowrap;-webkit-text-stroke:1.2px">11 sec, 26 words, <span class="hi">142 wpm</span> <span class="hi">2 fillers</span></div>
+  <div class="abs box k1" style="left:56px;top:314px;width:536px;height:226px;padding:20px 28px"><div class="lab" style="color:#3c7042">what worked</div><div style="font:42px/1.2 May;margin-top:14px">you use the product, and you showed it.</div></div>
+  <div class="abs box k2" style="right:56px;top:314px;width:536px;height:226px;padding:20px 28px"><div class="lab" style="color:#b9452f">work on</div><div style="font:42px/1.2 May;margin-top:14px">lead with the three things you’d fix.</div></div></div></div>
+<div class="win slide"><div class="tb">${dots}slides</div><div class="vw">${grain}<div class="abs" style="left:80px;top:270px;font:92px/1.08 May;-webkit-text-stroke:2px">what we shipped,<br>and what’s next.</div><svg class="abs" style="right:60px;bottom:40px;width:380px" viewBox="0 0 380 300" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(6 5)"><path d="M40 190H100V270H40Z" fill="#7fb0ad"/><path d="M140 130H200V270H140Z" fill="#f3c64c"/><path d="M240 50H300V270H240Z" fill="#d9604c"/></g>${ink('M40 190H100V270H40ZM140 130H200V270H140ZM240 50H300V270H240ZM10 272H340')}</svg></div></div>
 <div class="notch"><div class="eye"><i></i></div><div class="eye"><i></i></div>
  <div class="txt x-hello"><div class="r"><div class="mk"></div>${wr(HELLO)}</div></div>
  <div class="txt x-interview"><div class="q"><em>They:</em>${wr(Q)}</div><div class="wr">Writing your reply…</div><div class="r"><div class="mk"></div>${wr(A)}</div></div>
  <div class="txt x-talk"><div class="r"><div class="mk"></div>${wr(TALK)}</div></div>
  <div class="txt tn x-meet"><div class="q" style="margin-bottom:6px">Notes</div><div class="n">Demo moves to <b>Thursday</b></div><div class="n" style="margin-top:6px">Sam sends the <b>pricing draft</b></div><div class="n" style="margin-top:6px">Alex books <b>the user calls</b></div></div>
  <div class="txt x-slide"><div class="r"><div class="mk"></div>${wr(SLIDE)}</div></div>
-</div></div></div><div class="base"></div></div>`;
+</div></div></div></div>`;
 $('#mac').innerHTML=scr();$('#mac2').innerHTML=scr();
 $('#ev').innerHTML=[40,60].map((x,i)=>`<g id="le${i}"><circle cx="${x}" cy="17" r="8" fill="#fff"/><circle class="pu" cx="${x+1}" cy="19" r="4" fill="#0b0b0b"/></g>`).join('');
 
@@ -142,21 +136,25 @@ function mark(root,f,on){const r=root.querySelector('.r'),w=[...r.querySelectorA
  mk.style.cssText=`left:${g('offsetLeft')-6}px;top:${b.offsetTop+(b.offsetHeight-48)/2}px;width:${g('offsetWidth')+12}px;height:48px;opacity:${on}`;
  w.forEach((s,n)=>s.style.color=on>.4&&(n==i&&(q>.3||i==0)||n==i-1&&q<.7)?'#000':n<i?'rgb(255 255 255/.38)':'#fff')}
 const talkF=t=>t<3.65?(t-1)/.2:t<5.45?13.5:13.5+(t-5.45)/.24;
-const speak=(m,c,on,t)=>m.querySelector(c).setAttribute('ry',on?3+5*Math.abs(Math.sin(t*15)*Math.cos(t*6.1)):3);
+const VIS=[.25,.8,.45,1,.1,.6,.9,.3,.7,.05];
+/* everyone breathes, blinks and shifts a little; whoever talks nods and moves their mouth */
+const act=(m,c,on,t,o={})=>{const s=m.querySelector(c),f=o.f||0,q=2*Math.PI*t/L,b=((t+f*1.7)%2.8+2.8)%2.8;const talk=on?1:0;
+ actor(s,{tilt:Math.sin(q*2+f*2)*1.6+talk*Math.sin(t*5.1+f)*2.6+(o.tilt||0),nod:Math.sin(q*3+f)*1.6+talk*Math.abs(Math.sin(t*6.3))*4+(o.nod||0),rise:Math.sin(q*3+f)*1.8,lx:o.lx??0,ly:o.ly??0,lid:b<.18?Math.abs(b-.09)/.09:1,brow:(on?3+4*Math.abs(Math.sin(t*2.3)):0)+(o.brow||0),mouth:on?VIS[Math.floor(t*9)%10]:0})};
 const wave=(m,c,on,t,h)=>{const e=m.querySelector(c);e.style.opacity=on;[...e.children].forEach((x,i)=>x.style.height=8+on*h*Math.abs(Math.sin(t*9+i*1.3)*Math.sin(t*4.3+i*.7))+'px')};
 const fill={
  interview(m,x,t){[...x.querySelectorAll('.q span')].forEach((s,i)=>s.style.opacity=t>.75+i*.13?1:0);x.querySelector('.wr').style.opacity=P(t,2.2,.12)*(1-P(t,2.85,.1));x.querySelector('.r').style.opacity=P(t,2.95,.15);
-  mark(x,(t-3.3)/.185,P(t,3.15,.15));speak(m,'.m1',t>.7&&t<1.95,t);speak(m,'.m2',t>3.3&&t<7.2,t);wave(m,'.w1',P(t,3.2,.2)*(1-P(t,7.2,.2)),t,50)},
- talk(m,x,t){const on=t>1&&t<3.7||t>5.4&&t<6.8;mark(x,talkF(t),P(t,.85,.15));speak(m,'.m3',on,t);wave(m,'.w3',P(t,.9,.2)*(1-P(t,3.6,.2))+P(t,5.35,.2)*(1-P(t,6.75,.2)),t,50);
-  const u=io(P(t,3.75,.45))*(1-io(P(t,4.85,.45)));m.querySelector('.mug').setAttribute('transform',`translate(${mix(176,122,u)} ${mix(290,142,u)}) rotate(${-24*io(P(t,4.1,.3))*(1-P(t,4.75,.2))})`);
+  mark(x,(t-3.3)/.185,P(t,3.15,.15));act(m,'.interview .ines',t>.7&&t<1.95,t,{lx:.4,nod:t>3.6&&t<7.2?Math.max(0,Math.sin((t-3.6)*2.6))*5:0,brow:t>5&&t<7?4:0});act(m,'.interview .you',t>3.3&&t<7.2,t,{f:1,lx:-.3,ly:t>2.2&&t<7.3?-1:0});wave(m,'.w1',P(t,3.2,.2)*(1-P(t,7.2,.2)),t,50)},
+ talk(m,x,t){const on=t>1&&t<3.7||t>5.4&&t<6.8;mark(x,talkF(t),P(t,.85,.15));wave(m,'.w3',P(t,.9,.2)*(1-P(t,3.6,.2))+P(t,5.35,.2)*(1-P(t,6.75,.2)),t,50);
+  const u=io(P(t,3.7,.5))*(1-io(P(t,4.9,.5))),sip=io(P(t,4.1,.25))*(1-P(t,4.75,.2));act(m,'.talk .you',on,t,{lx:-.2,ly:-.7*(1-sip),tilt:-5*sip,nod:-3*sip,brow:5*sip});
+  const arm=m.querySelector('.arm'),x0=mix(352,262,u),y0=mix(620,268,u)-6*sip;arm.style.display=u>.01?'':'none';const ad=`M400 ${mix(760,520,u)}Q${mix(420,408,u)} ${mix(700,400,u)} ${x0+52} ${y0+26}`;arm.querySelector('.a1').setAttribute('d',ad);arm.querySelector('.a2').setAttribute('d',ad);arm.querySelector('.cup').setAttribute('transform',`translate(${x0} ${y0}) rotate(${-26*sip})`);
   m.querySelector('.clock').textContent='0:'+(42+Math.floor(t));m.querySelector('.rec').style.opacity=.45+.55*Math.abs(Math.cos(Math.PI*t/1.4))},
  meet(m,x,t){const b=sp(t,.75,.5)*(1-P(t,2.55,.2));S(m.querySelector('.bub'),cl(b*2),`scale(${mix(.7,1,b)})`);
-  const T=[...m.querySelectorAll('.tile')],say=[[2.9,4.2],[4.2,5.5],[5.5,6.8],[.7,1.7]];T.forEach((e,i)=>{const [a,z]=say[i],o=P(t,a,.12)*(1-P(t,z,.12));e.querySelector('.rg').style.opacity=o;const p=e.querySelector('.pill');if(p)S(p,o);speak(m,'.m'+(4+i),t>a&&t<z,t)});
+  const T=[...m.querySelectorAll('.tile')],say=[[2.9,4.2],[4.2,5.5],[5.5,6.8],[.7,1.7]];T.forEach((e,i)=>{const [a,z]=say[i],o=P(t,a,.12)*(1-P(t,z,.12));e.querySelector('.rg').style.opacity=o;const p=e.querySelector('.pill');if(p)S(p,o);act(m,'.meet .'+['maya','sam','alex','you'][i],t>a&&t<z,t,{f:i+1,lx:i%2?-.7:.6,ly:i==3&&t>1.7&&t<3?-1:0,brow:i==3&&t>1.7&&t<2.6?6:0})});
   [...x.querySelectorAll('.n')].forEach((e,i)=>{const k=sp(t,3.5+i*1.3,.45);e.style.opacity=cl(k*2);e.style.transform=`translateY(${(1-k)*18}px)`})},
  study(m,x,t){const back=P(t,7.95,.2),r=P(t,4.4,.2)*(1-back);const p1=m.querySelector('.p1'),p2=m.querySelector('.p2');S(p1,cl(1-P(t,4.2,.2)+P(t,8.15,.2)));S(p2,r);
   const w=[...m.querySelectorAll('.ans span')];w.forEach((s,i)=>s.style.opacity=t<8&&t>.75+i*.112?1:0);wave(m,'.w7',P(t,.6,.2)*(1-P(t,3.75,.2)),t,50);
   const d=P(t,3.95,.08)*(1-P(t,4.1,.12));m.querySelector('.dn').style.transform=`scale(${1-.06*d})`;
-  m.querySelector('.arc').style.strokeDashoffset=270.2*(1-.8*eo(P(t,4.55,.8)));[['.st',4.85],['.k1',5.35],['.k2',5.75]].forEach(([c,a])=>{const k=sp(t,a,.45);const e=m.querySelector(c);e.style.opacity=cl(k*2);e.style.transform=`translateY(${(1-k)*24}px)`})}};
+  m.querySelector('.arc').style.strokeDashoffset=251.3*(1-.8*eo(P(t,4.55,.8)));[['.st',4.85],['.k1',5.35],['.k2',5.75]].forEach(([c,a])=>{const k=sp(t,a,.45);const e=m.querySelector(c);e.style.opacity=cl(k*2);e.style.transform=`translateY(${(1-k)*24}px)`})}};
 
 function mac(m,o){ // o: win, wt (window in/out), x (text), t (local time), pose
  const n=m.querySelector('.notch'),p=o.p,k=p.k,w=mix(250,p.w,k),h=mix(44,p.h,k),r=mix(18,36,cl(k)),gl=p.glow||0;
@@ -205,7 +203,7 @@ function film(t){
 
 const qs=new URLSearchParams(location.search);let cut=qs.get('cut');
 window.setCut=c=>{cut=c;window.DUR=cut?L:DURF};window.setCut(cut);
-window.seek=t=>cut?clip(cut,t):film(cl(t,0,DURF));
+window.seek=t=>{$('#st').style.setProperty('--w',`url(#w${Math.floor(((t%60)+60)*5+.001)%3})`);cut?clip(cut,t):film(cl(t,0,DURF))};
 const fit=()=>$('#st').style.transform=`scale(${innerWidth/1920})`;fit();addEventListener('resize',fit);
 if(qs.has('play')){const s=performance.now();(function f(){seek(((performance.now()-s)/1000)%DUR);requestAnimationFrame(f)})()}
 else seek(+qs.get('t')||0);
