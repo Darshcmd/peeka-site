@@ -177,7 +177,7 @@ function clip(k,t){t=((t%L)+L)%L;hide('#h1','#h2','#h3','#l1','#l2','#walk','#ou
  caption(CAPS[k],t,'',0)}
 
 /* the whole film */
-const SEG=[['interview',6.2,12.2],['talk',12.2,17.6],['meet',17.6,23.4],['study',23.4,28.7]],T0=28.7,T1=31.6,DURF=35;
+const SEG=[['interview',6,12],['talk',12,18],['meet',18,23.4],['study',23.4,28.8]],T0=28.8,T1=31.8,DURF=35.4;
 const looks=[[0,0,3],[.3,0,5],[.9,-6,1],[1.35,6,1],[1.8,0,-4],[2.3,0,5],[4.6,-4,3],[5.3,4,3],[6,0,4],[T1,0,4],[T1+1.2,-5,2],[T1+1.8,5,2],[T1+2.4,0,3]];
 const gaze=t=>{let i=looks.findLastIndex(l=>l[0]<=t);const a=looks[Math.max(0,i-1)],b=looks[i],k=eo(P(t,b[0],.16));return[mix(a[1],b[1],k),mix(a[2],b[2],k)]};
 function film(t){
@@ -189,7 +189,7 @@ function film(t){
  const sg=SEG.find(s=>t>=s[1]&&t<s[2]);
  if(sg){const lt=mix(.1,8.05,(t-sg[1])/(sg[2]-sg[1]));o={win:sg[0],wi:sp(t,sg[1],.5),wo:ei(P(t,sg[2]-.2,.2)),x:sg[0],t:lt,b:1,p:pose[sg[0]](lt)};if(sg[0]=='study'&&lt>7.9)o.t=7.9;
   caption(CAPS[sg[0]],lt,SUB[sg[0]],P(t,sg[1]+.3,.3)*(1-P(t,sg[2]-.35,.2)))}
- else if(t<6.2){const p=o.p;p.k=sp(t,2.3,.6)*(1-io(P(t,5.6,.35)));p.w=960;p.h=196;p.xo=P(t,2.5,.2)*(1-P(t,5.55,.15));caption([[4.6,6.05,'this is peeka.']],t,'a teleprompter in your macbook’s notch',P(t,4.8,.25)*(1-P(t,5.85,.2)))}
+ else if(t<6){const p=o.p;p.k=sp(t,2.3,.6)*(1-io(P(t,5.55,.35)));p.w=960;p.h=196;p.xo=P(t,2.5,.2)*(1-P(t,5.5,.15));caption([[4.6,5.95,'this is peeka.']],t,'a teleprompter in your macbook’s notch',P(t,4.8,.25)*(1-P(t,5.75,.2)))}
  else if(t<st){const e=T0+.55;o={win:'slide',wi:sp(t,T0,.45),wo:0,x:'slide',t,b:1,p:{k:sp(t,T0+.3,.5),w:960,h:196,xo:P(t,T0+.45,.15),g:[0,4]}};caption([[e+.1,end+.1,'only you can see it.']],t,'hidden from most screen sharing and recordings',P(t,e+.35,.25)*(1-P(t,end-.05,.15)))}
  else S('#cc',0);
  if(t<st){mac($('#mac'),o);if(o.x=='hello')mark($('#mac .x-hello'),(t-2.85)/.19,P(t,2.7,.15));if(o.x=='slide')mark($('#mac .x-slide'),(t-T0-1)/.22,P(t,T0+.85,.15))}

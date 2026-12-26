@@ -306,12 +306,16 @@ new IntersectionObserver(([e])=>{wOn=e.isIntersecting;if(wOn&&!reduce)wv.play().
 
 /* ---------- trailer: a muted video that plays only while it is on screen ---------- */
 (()=>{
-const v=document.getElementById('filmv'),tog=document.getElementById('ftog');if(!v)return;
-let user=false;
+const v=document.getElementById('filmv'),tog=document.getElementById('ftog'),snd=document.getElementById('fsnd');if(!v)return;
+let user=false,heard=false;
 tog.addEventListener('click',()=>{user=!v.paused;if(v.paused){v.play()}else v.pause();tog.setAttribute('aria-label',v.paused?'play':'pause')});
+/* browsers only autoplay muted video, so sound waits for a tap; the first tap starts the film from the top */
+const label=()=>{snd.textContent=v.muted?'sound on':'sound off';snd.setAttribute('aria-label',v.muted?'turn sound on':'turn sound off')};
+v.addEventListener('volumechange',label);
+snd.addEventListener('click',()=>{v.muted=!v.muted;if(v.muted)return;if(!heard){heard=true;v.currentTime=0}user=false;v.play().catch(()=>{})});
 v.addEventListener('play',()=>tog.setAttribute('aria-label','pause'));v.addEventListener('pause',()=>tog.setAttribute('aria-label','play'));
 if(reduce){v.preload='metadata';return}
-new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!user)v.play().catch(()=>{})}else if(!v.paused)v.pause()},{threshold:.4}).observe(v);
+new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!user)v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}else if(!v.paused)v.pause()},{threshold:.4}).observe(v);
 })();
 
 /* ---------- clippings land the first time they come into view ---------- */
